@@ -1,0 +1,75 @@
+{
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"__YAAP__/spike/plugin/scripts/yaap-spike\" permission",
+            "timeout": 600
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"__YAAP__/spike/plugin/scripts/yaap-spike\" ask",
+            "timeout": 600
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"__YAAP__/spike/plugin/scripts/yaap-spike\" log"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"__YAAP__/spike/plugin/scripts/yaap-spike\" log"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"__YAAP__/spike/plugin/scripts/yaap-spike\" log"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"__YAAP__/spike/plugin/scripts/yaap-spike\" log"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"__YAAP__/spike/plugin/scripts/yaap-spike\" log"
+          }
+        ]
+      }
+    ]
+  }
+}

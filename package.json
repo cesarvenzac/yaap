@@ -1,0 +1,14 @@
+{
+  "name": "yaap",
+  "private": true,
+  "description": "Tooling for Yaap's site: the Cloudflare CLI that deploys site/ (cloudflare.config.ts).",
+  "license": "MIT",
+  "scripts": {
+    "site:out": "rm -rf .site && rsync -a --exclude-from=site/.assetsignore site/ .site/",
+    "site:check": "npm run site:out && cf deploy ./.site --dry-run",
+    "site:deploy": "npm run site:out && cf deploy ./.site"
+  },
+  "devDependencies": {
+    "cf": "1.0.0-rc.6"
+  }
+}

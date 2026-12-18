@@ -1,0 +1,24 @@
+[package]
+name = "yaap-bridge"
+version = "0.9.0"
+edition = "2021"
+license = "MIT"
+description = "The small binary Claude Code's hooks run to talk to the Yaap app."
+repository = "https://github.com/cesarvenzac/yaap"
+publish = false
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[[bin]]
+name = "yaap-bridge"
+path = "src/main.rs"
+
+[[bin]]
+name = "yaap-dev-app"
+path = "src/bin/yaap-dev-app.rs"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

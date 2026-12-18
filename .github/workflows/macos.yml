@@ -1,0 +1,69 @@
+# What only a Mac can check: the app (with the bridge bundled inside it) and
+# the shell scripts under the stock /bin/bash 3.2. macOS minutes count 10x on
+# a private repo, so this runs only on pull requests that touch code it
+# checks, or by hand (Actions → macOS → Run workflow).
+name: macOS
+
+on:
+  pull_request:
+    paths:
+      - "macos/**"
+      - "bridge/**"
+      - "protocol/**"
+      - "plugin/**"
+      - "spike/**"
+      - "scripts/**"
+      - ".github/workflows/macos.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: macOS app
+    runs-on: macos-latest
+    timeout-minutes: 25
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      # The bridge is built for two architectures with LTO; reusing the last
+      # build saves most of that time.
+      - name: Rust build cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            bridge/target
+          key: macos-cargo-${{ runner.arch }}-${{ hashFiles('bridge/Cargo.lock') }}-${{ hashFiles('bridge/src/**') }}
+          restore-keys: |
+            macos-cargo-${{ runner.arch }}-${{ hashFiles('bridge/Cargo.lock') }}-
+            macos-cargo-${{ runner.arch }}-
+
+      - name: Tools
+        run: |
+          xcodebuild -version
+          swift --version
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          brew install xcodegen
+
+      - name: Shell scripts under the stock /bin/bash 3.2
+        run: |
+          /bin/bash plugin/test/yaap-hook.test.sh
+          /bin/bash spike/test/hook.test.sh
+          /bin/bash scripts/test/go-public.test.sh
+
+      - name: YaapCore (vectors and fixtures)
+        working-directory: macos/YaapCore
+        run: swift test
+
+      - name: App, bundled bridge and integration tests
+        working-directory: macos
+        run: |
+          xcodegen generate
+          xcodebuild -project Yaap.xcodeproj -scheme Yaap -derivedDataPath build.noindex/DerivedData test

@@ -1,0 +1,8 @@
+{
+  "name": "yaap-spike",
+  "version": "0.0.3",
+  "description": "Yaap Phase 0 test kit: records Claude Code hook calls and can hold or answer permission requests and questions with a test dialog. Not the Yaap app.",
+  "author": { "name": "cesarvenzac" },
+  "homepage": "https://github.com/cesarvenzac/yaap",
+  "license": "MIT"
+}

@@ -1,0 +1,158 @@
+#!/bin/bash
+# yaap-spike: the Phase 0 test hook. It records every hook call it gets and,
+# depending on the mode file, holds or answers permission requests and questions.
+#
+# Called from hooks/hooks.json as:
+#   yaap-spike log          record the call, never decide
+#   yaap-spike permission   PermissionRequest: record, then act on the mode
+#   yaap-spike ask          PreToolUse on AskUserQuestion: record, then act on the mode
+#
+# Mode file: ~/yaap-spike/mode (first line; missing means "log")
+#   log        record only
+#   hold N     wait N seconds without deciding, to see what Claude does meanwhile
+#   popup      show a macOS dialog and return its answer
+#
+# Log: ~/yaap-spike/events.jsonl, one JSON record per line. It holds commands,
+# file contents and paths from your sessions: keep it local, never commit it.
+#
+# Whatever happens, this script exits 0. It prints nothing except a decision
+# made in popup mode, so Claude Code falls back to its own prompt otherwise.
+# Written for the stock macOS /bin/bash 3.2.
+
+set -u
+
+DIR="${YAAP_SPIKE_DIR:-$HOME/yaap-spike}"
+LOG="$DIR/events.jsonl"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+role="${1:-log}"
+
+mkdir -p "$DIR" 2>/dev/null || exit 0
+
+tmp_files=""
+cleanup() { [ -n "$tmp_files" ] && rm -f $tmp_files; }
+trap cleanup EXIT
+
+new_tmp() {
+  local f
+  f="$(mktemp "${TMPDIR:-/tmp}/yaap-spike.XXXXXX")" || return 1
+  tmp_files="$tmp_files $f"
+  printf '%s' "$f"
+}
+
+payload_file="$(new_tmp)" || exit 0
+cat > "$payload_file"
+
+mode="log"
+if [ -f "$DIR/mode" ]; then
+  mode="$(head -n 1 "$DIR/mode" | tr -d '\r')"
+  [ -z "$mode" ] && mode="log"
+fi
+
+# JSON string literal for a shell value (drops control characters).
+json_str() {
+  printf '"%s"' "$(printf '%s' "$1" | tr -d '\000-\037' | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g')"
+}
+
+# Parent processes, nearest first: tells us which app the session runs in.
+ancestors() {
+  local pid=$PPID n=0 out="" comm
+  while [ -n "$pid" ] && [ "$pid" -gt 1 ] 2>/dev/null && [ "$n" -lt 20 ]; do
+    comm="$(ps -o comm= -p "$pid" 2>/dev/null | sed 's/^ *//')"
+    [ -z "$comm" ] && break
+    out="$out${out:+,}{\"pid\":$pid,\"comm\":$(json_str "$comm")}"
+    pid="$(ps -o ppid= -p "$pid" 2>/dev/null | tr -d ' ')"
+    n=$((n + 1))
+  done
+  printf '[%s]' "$out"
+}
+
+# Environment clues to which app hosts the session. Values only for a fixed
+# list of harmless variables; for anything Claude/Anthropic-related, only the
+# variable NAMES (their values can be tokens).
+host_env() {
+  local out="" name value names=""
+  for name in __CFBundleIdentifier TERM_PROGRAM TERM_PROGRAM_VERSION CLAUDE_CODE_ENTRYPOINT \
+              ITERM_SESSION_ID TERM_SESSION_ID TMUX TMUX_PANE VSCODE_PID GHOSTTY_RESOURCES_DIR \
+              KITTY_WINDOW_ID WEZTERM_PANE WARP_IS_LOCAL_SHELL_SESSION; do
+    eval "value=\${$name-}"
+    [ -n "$value" ] && out="$out${out:+,}\"$name\":$(json_str "$value")"
+  done
+  for name in $(env | sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\)=.*/\1/p' | grep -E 'CLAUDE|ANTHROPIC|CCD' | sort -u); do
+    names="$names${names:+,}$(json_str "$name")"
+  done
+  printf '{%s%s"names":[%s]}' "$out" "${out:+,}" "$names"
+}
+
+started="$(date +%s)"
+
+# record PHASE [EXTRA_FIELDS]: appends one line to the log.
+record() {
+  printf '{"t":"%s","epoch":%s,"pid":%s,"role":%s,"mode":%s,"phase":"%s"%s}\n' \
+    "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(date +%s)" "$$" \
+    "$(json_str "$role")" "$(json_str "$mode")" "$1" "${2:-}" >> "$LOG"
+}
+
+# finish RESULT [OUTPUT_JSON]
+finish() {
+  local extra
+  extra=",\"result\":$(json_str "$1"),\"seconds\":$(( $(date +%s) - started ))"
+  [ -n "${2:-}" ] && extra="$extra,\"output\":$2"
+  record end "$extra"
+}
+
+# Hook payloads are JSON; raw newlines in JSON can only be whitespace, so
+# stripping them keeps the record on one line without changing the data.
+payload_json="$(tr -d '\n\r' < "$payload_file")"
+[ -z "$payload_json" ] && payload_json="null"
+record start ",\"ancestors\":$(ancestors),\"env\":$(host_env),\"payload\":$payload_json"
+
+case "$role" in
+  log) finish "recorded"; exit 0 ;;
+  permission|ask) ;;
+  *) finish "unknown role"; exit 0 ;;
+esac
+
+case "$mode" in
+  hold*)
+    secs="$(printf '%s' "${mode#hold}" | tr -dc '0-9')"
+    [ -z "$secs" ] && secs=30
+    sleep "$secs" &
+    sleeper=$!
+    trap 'kill $sleeper 2>/dev/null; finish "killed:TERM"; exit 0' TERM
+    trap 'kill $sleeper 2>/dev/null; finish "killed:INT"; exit 0' INT
+    trap 'kill $sleeper 2>/dev/null; finish "killed:HUP"; exit 0' HUP
+    wait "$sleeper"
+    finish "held ${secs}s, no decision"
+    exit 0
+    ;;
+
+  popup)
+    osa="${YAAP_SPIKE_OSASCRIPT:-osascript}"
+    if [ "$(uname)" != "Darwin" ] && [ -z "${YAAP_SPIKE_OSASCRIPT:-}" ]; then
+      finish "popup mode needs macOS"
+      exit 0
+    fi
+    out_file="$(new_tmp)" || { finish "no temp file"; exit 0; }
+    "$osa" -l JavaScript "$HERE/popup.js" "$role" "$payload_file" > "$out_file" 2>> "$DIR/errors.log" &
+    dialog=$!
+    # If Claude Code cancels this hook (answered elsewhere, timeout), close the dialog too.
+    trap 'kill $dialog 2>/dev/null; finish "killed:TERM while dialog open"; exit 0' TERM
+    trap 'kill $dialog 2>/dev/null; finish "killed:INT while dialog open"; exit 0' INT
+    trap 'kill $dialog 2>/dev/null; finish "killed:HUP while dialog open"; exit 0' HUP
+    wait "$dialog"
+    status=$?
+    out="$(tr -d '\n\r' < "$out_file")"
+    if [ "$status" -ne 0 ] || [ -z "$out" ]; then
+      finish "dialog gave no decision (exit $status)"
+      exit 0
+    fi
+    finish "decision" "$out"
+    printf '%s\n' "$out"
+    exit 0
+    ;;
+
+  *)
+    finish "recorded"
+    exit 0
+    ;;
+esac

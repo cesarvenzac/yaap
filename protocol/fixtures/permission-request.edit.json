@@ -1,0 +1,25 @@
+{
+  "session_id": "11111111-2222-4333-8444-555555555555",
+  "transcript_path": "/Users/you/.claude/projects/-Users-you-demo/11111111-2222-4333-8444-555555555555.jsonl",
+  "cwd": "/Users/you/demo",
+  "prompt_id": "66666666-7777-4888-9999-000000000000",
+  "permission_mode": "default",
+  "effort": {
+    "level": "medium"
+  },
+  "hook_event_name": "PermissionRequest",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "/Users/you/demo/notes.txt",
+    "old_string": "Black tea is fully oxidized.",
+    "new_string": "Black tea is fully oxidized and bold in flavor.",
+    "replace_all": false
+  },
+  "permission_suggestions": [
+    {
+      "type": "setMode",
+      "mode": "acceptEdits",
+      "destination": "session"
+    }
+  ]
+}

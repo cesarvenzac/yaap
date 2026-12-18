@@ -1,0 +1,31 @@
+{
+  "session_id": "11111111-2222-4333-8444-555555555555",
+  "transcript_path": "/Users/you/.claude/projects/-Users-you-demo/11111111-2222-4333-8444-555555555555.jsonl",
+  "cwd": "/Users/you/demo",
+  "scratchpad_dir": "/private/tmp/claude-501/-Users-you-demo/11111111-2222-4333-8444-555555555555/scratchpad",
+  "prompt_id": "66666666-7777-4888-9999-000000000000",
+  "permission_mode": "default",
+  "effort": {
+    "level": "medium"
+  },
+  "hook_event_name": "PermissionRequest",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "touch made-by-yaap.txt",
+    "description": "Create empty file made-by-yaap.txt"
+  },
+  "permission_suggestions": [
+    {
+      "type": "addDirectories",
+      "directories": [
+        "/Users/you/demo"
+      ],
+      "destination": "session"
+    },
+    {
+      "type": "setMode",
+      "mode": "acceptEdits",
+      "destination": "session"
+    }
+  ]
+}

@@ -1,0 +1,494 @@
+/*
+ * The set: a kit for laying out showcase shots in HTML, shot by shoot.mjs and filmed by film.mjs.
+ * Each [data-shot] is one picture. Everything inside a shot is sized in container units (cqw, cqh,
+ * cqmin: hundredths of the shot), so a composition holds at any size.
+ *
+ * One catch, and the reason for --q: container units used on the shot itself (its own padding or
+ * gap) measure the shot's container, the window, not the shot. On the shot, use var(--q) (a
+ * hundredth of the shot's shorter side, in px, set by each size class) or put the spacing on its
+ * children. And no padding on a shot: it would shrink the box its children's cq units measure.
+ * Tiles (.tile) are containers of their own: inside one, cq units are hundredths of the tile; on
+ * the tile itself (its own background-size, padding), they're still hundredths of the shot.
+ *
+ * (Shared by the skills in this repository: edit it in shared/ at the root, then run
+ * node scripts/sync.mjs.)
+ *
+ * Flat by default: colour, type and hairlines, no shadows. Depth (.lift, .c-tilt, .c-stack) is a
+ * choice made for a whole series. Read references/art-direction.md for when to use what.
+ */
+
+/* ── Brand tokens: override them in the set's own <style> ─────────────────── */
+
+:root {
+  --field: #efeee9; /* the shot's background colour */
+  --ink: #141414; /* text and lines on the field */
+  --ink-2: #6d6b67; /* the one secondary text colour: no more shades than this */
+  --line: color-mix(in oklab, var(--ink) 18%, transparent); /* hairlines: grids, rules, frames */
+  --paper: #fbfaf7; /* the brand's light surface */
+  --night: #121212; /* the brand's dark surface */
+  --accent: #ff5a1f; /* its loudest colour */
+  --accent-2: #3e5cff; /* a second colour */
+  --accent-3: #9bd36b; /* a third, if the brand has one */
+  /* Text on the dark and on each accent, from the palette itself unless set (no colour outside it). */
+  --night-ink: var(--paper);
+  --night-ink-2: color-mix(in oklab, var(--paper), var(--night) 42%);
+  --accent-ink: var(--ink); /* text on the accent: often the paper or white */
+  --accent-2-ink: var(--accent-ink);
+  --accent-3-ink: var(--accent-ink);
+  --board: #0d0d0d; /* behind a board's tiles: black, or a mid grey like #7b7b7b */
+
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --display-weight: 500; /* big type reads best light to medium: 300 to 500 */
+  --display-tracking: -0.02em; /* optical only */
+
+  --radius: 1.2cqmin; /* a plate's corners: echo the product's own */
+  --grain: 0.05; /* 0 for clean digital work; 0.1 to 0.16 for warm, printed, human brands */
+
+  /* Shadows (only with .lift) take the field's hue: a grey shadow on a coloured field looks pasted on. */
+  --shade: color-mix(in oklab, var(--field) 35%, black);
+  --shadow:
+    0 0.08cqmin 0.16cqmin color-mix(in oklab, var(--shade) 12%, transparent),
+    0 0.4cqmin 0.8cqmin color-mix(in oklab, var(--shade) 8%, transparent),
+    0 1.6cqmin 3.2cqmin color-mix(in oklab, var(--shade) 10%, transparent),
+    0 4.5cqmin 9cqmin color-mix(in oklab, var(--shade) 13%, transparent),
+    0 10cqmin 20cqmin color-mix(in oklab, var(--shade) 15%, transparent);
+  --ring: inset 0 0 0 1px var(--line);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --snap: cubic-bezier(0.7, 0, 0.2, 1); /* fast through the middle, settled at both ends: UI steps */
+  /* A spring that settles in about 0.75s with a 1% overshoot: give it 0.9s. */
+  --spring: linear(0, 0.036, 0.121, 0.233, 0.352, 0.47, 0.578, 0.673, 0.753, 0.82, 0.873, 0.914, 0.946, 0.969, 0.986, 0.997, 1.004, 1.008, 1.01, 1.011, 1.01, 1.01, 1.008, 1.007, 1.006, 1.005, 1.004, 1.003, 1);
+}
+
+/* ── The page around the shots (only seen when previewing set.html) ───────── */
+
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+body {
+  margin: 0;
+  padding: 48px;
+  background: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 48px;
+}
+img, svg, video { display: block; }
+
+/* ── Shots ────────────────────────────────────────────────────────────────── */
+
+.shot {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  background: var(--field);
+  color: var(--ink);
+  font-family: var(--font-text);
+  --q: 10.8px; /* a hundredth of the shot's shorter side, in px: for anything set on the shot itself */
+  --m: calc(6.5 * var(--q)); /* the margin: everything at an edge sits this far in */
+}
+
+/* Sizes in CSS pixels; shot at 2× they're 4K-class pictures. A size of your own sets --q too. */
+.s-16x9 { width: 1920px; height: 1080px; --q: 10.8px; } /* X, LinkedIn, decks: 3840×2160 */
+.s-4x5 { width: 1080px; height: 1350px; --q: 10.8px; } /* a tall post */
+.s-5x6 { width: 1264px; height: 1506px; --q: 12.64px; } /* a tall set of applications: 2528×3012 */
+.s-1x1 { width: 1080px; height: 1080px; --q: 10.8px; }
+.s-9x16 { width: 1080px; height: 1920px; --q: 10.8px; } /* stories, reels */
+.s-poster { width: 1240px; height: 1754px; --q: 12.4px; } /* A-series paper: 2480×3508 */
+.s-board { width: 2048px; height: 1664px; --q: 16.64px; } /* a system board: 4096×3328 */
+.s-board-wide { width: 2048px; height: 1152px; --q: 11.52px; } /* a wide board: 4096×2304 */
+.s-3x2 { width: 1800px; height: 1200px; --q: 12px; } /* case studies */
+.s-og { width: 1200px; height: 630px; --q: 6.3px; } /* link previews */
+.s-banner { width: 1500px; height: 500px; --q: 5px; } /* an X header */
+
+/* Grain: fine noise over everything, so flat colour reads as a surface and gradients don't band. */
+.shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: var(--grain);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2 0 0 0 -.5 2 0 0 0 -.5 2 0 0 0 -.5 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 300px 300px;
+}
+
+/* ── Fields: what a shot or a tile is painted with ────────────────────────── */
+
+.f-flat { background: var(--field); }
+.f-paper { --field: var(--paper); background: var(--paper); }
+.f-accent { --ink: var(--accent-ink); --ink-2: color-mix(in oklab, var(--accent-ink) 75%, transparent); }
+.f-accent-2 { --ink: var(--accent-2-ink); --ink-2: color-mix(in oklab, var(--accent-2-ink) 75%, transparent); }
+.f-accent-3 { --ink: var(--accent-3-ink); --ink-2: color-mix(in oklab, var(--accent-3-ink) 75%, transparent); }
+.f-accent { --field: var(--accent); background: var(--accent); }
+.f-accent-2 { --field: var(--accent-2); background: var(--accent-2); }
+.f-accent-3 { --field: var(--accent-3); background: var(--accent-3); }
+
+/* Night: the brand's dark surface. Text, lines and rings turn light, in the dark's own hue. */
+.f-night {
+  --field: var(--night);
+  --ink: var(--night-ink);
+  --ink-2: var(--night-ink-2);
+  --line: color-mix(in oklab, var(--night-ink) 16%, transparent);
+  --shade: black;
+  background: var(--night);
+}
+
+/* Lit fields, for product shots that want a little air (not for boards and posters). */
+.f-studio {
+  background:
+    radial-gradient(75cqw 65cqh at 50% -10%, color-mix(in oklab, var(--field), white 45%), transparent 72%),
+    linear-gradient(to bottom, var(--field) 35%, color-mix(in oklab, color-mix(in oklab, var(--field), var(--accent) 14%), black 3%));
+}
+.f-glow {
+  background:
+    radial-gradient(48cqw 42cqh at 50% 62%, color-mix(in oklab, var(--accent) 55%, transparent), transparent 75%),
+    var(--field);
+}
+/* A soft gradient of the brand's colours: when gradients are part of the brand, as an image in a tile. */
+.f-mesh {
+  background:
+    radial-gradient(70cqw 80cqh at 0% 0%, var(--accent), transparent 70%),
+    radial-gradient(70cqw 80cqh at 100% 100%, var(--accent-2), transparent 70%),
+    radial-gradient(60cqw 60cqh at 85% 10%, color-mix(in oklab, var(--accent), white 40%), transparent 70%),
+    var(--field);
+}
+
+/* A dot grid over a field, when the brand uses one: --cell its pitch, --dot each dot's radius. */
+.dots {
+  background-image: radial-gradient(circle, var(--line) var(--dot, 1px), transparent calc(var(--dot, 1px) + 0.6px));
+  background-size: var(--cell, 2.4cqmin) var(--cell, 2.4cqmin);
+  background-position: center;
+}
+
+/* Hairline grid over a field: the quiet structure behind a frame. --cell sets its spacing. */
+.lines {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: var(--cell, 8cqmin) var(--cell, 8cqmin);
+  background-position: center;
+}
+
+/* ── Plates: the work itself, as pictures ─────────────────────────────────── */
+
+/* A plate: an <img> (or live HTML) of the work, flat, with a hairline edge. */
+.plate {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--paper);
+}
+.plate > img, .plate > video { width: 100%; height: auto; }
+.plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--ring);
+  pointer-events: none;
+}
+/* Lifted off the field by a soft shadow in the field's hue. A choice for a whole series. */
+.plate.lift, .lift { box-shadow: var(--shadow); }
+.plate.bare { background: none; }
+.plate.bare::after { display: none; }
+
+/* A cutout: an element grabbed on its own (grab.mjs --selector), keeping its own corners and border. */
+.plate.cutout { border-radius: 0; overflow: visible; background: none; }
+.plate.cutout::after { display: none; }
+.plate.cutout.lift {
+  box-shadow: none;
+  filter:
+    drop-shadow(0 0.3cqmin 0.6cqmin color-mix(in oklab, var(--shade) 12%, transparent))
+    drop-shadow(0 2.4cqmin 4.8cqmin color-mix(in oklab, var(--shade) 16%, transparent))
+    drop-shadow(0 7cqmin 12cqmin color-mix(in oklab, var(--shade) 16%, transparent));
+}
+/* A slot: an empty plate that film.mjs --into fills with footage. Give it the footage's aspect ratio. */
+.plate.slot { aspect-ratio: var(--aspect, 16 / 10); }
+/* A plate cut to a shape of its own: --crop the aspect ratio, --fx/--fy which part of the picture stays. */
+.plate.crop { aspect-ratio: var(--crop, 16 / 10); }
+.plate.crop > img, .plate.crop > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: calc(var(--fx, 0.5) * 100%) calc(var(--fy, 0) * 100%);
+}
+
+/* ── Boards: many applications of one system in one picture ───────────────── */
+
+/*
+ * Board: tiles on a grid larger than the picture, running off its edges, on --board.
+ *   <section class="shot s-board c-board" style="--cols: 4; --rows: 3">
+ *     <div class="canvas">
+ *       <div class="tile f-paper" style="grid-column: span 2">…</div> …
+ * --bleed (4: hundredths of the shot's shorter side) is how far the grid runs past each edge;
+ * --gap the gutter between tiles.
+ */
+.c-board { background: var(--board); }
+.c-board > .canvas {
+  position: absolute;
+  inset: calc(-1 * var(--bleed, 4) * var(--q));
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), 1fr);
+  grid-template-rows: repeat(var(--rows, 3), 1fr);
+  gap: var(--gap, 1.3cqmin);
+}
+
+/*
+ * Collage: tiles placed freely, in percent of the picture, turned a little if --r says so.
+ *   <div class="tile f-paper" style="--x: 6; --y: 8; --w: 30; --h: 40; --r: -3deg">
+ */
+.c-collage { background: var(--board); }
+.c-collage > .tile {
+  position: absolute;
+  left: calc(var(--x, 0) * 1cqw);
+  top: calc(var(--y, 0) * 1cqh);
+  width: calc(var(--w, 30) * 1cqw);
+  height: calc(var(--h, 30) * 1cqh);
+  rotate: var(--r, 0deg);
+}
+
+/* Grid: a few tiles in one picture, inside the margin, with even gutters. */
+.c-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), 1fr);
+  gap: var(--gutter, calc(1.6 * var(--q)));
+  padding: var(--gutter, calc(1.6 * var(--q))); /* its tiles are containers of their own: the padding can't skew them */
+}
+
+/*
+ * A tile: one application or one piece of work, its own field and container. On a board, tiles on
+ * the outer rows and columns are cut by the picture's edge (--bleed): mark the sides it cuts with
+ * .edge-l, .edge-r, .edge-t, .edge-b and put the tile's content in a .safe, the part that shows
+ * cuts: the tile's content then sits in its visible part, whole (an artboard, a full-tile picture).
+ */
+.tile {
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+  border-radius: var(--tile-radius, 0);
+  background: var(--field);
+  color: var(--ink);
+  --m: 7cqmin; /* used by the tile's children, so cqmin here is the tile's */
+}
+
+/*
+ * .safe: the part of a tile the picture shows. It fills the tile, less the bleed on each side marked
+ * .edge-*, and is a container of its own: inside it, cq units, --m and the pins measure what shows.
+ *   <div class="tile f-night edge-l edge-t"><div class="safe"> … </div></div>
+ */
+.tile > .safe {
+  position: absolute;
+  inset: var(--safe-t, 0) var(--safe-r, 0) var(--safe-b, 0) var(--safe-l, 0);
+  container-type: size;
+  --m: 7cqmin;
+}
+.tile.edge-l { --safe-l: calc(var(--bleed, 4) * var(--q)); }
+.tile.edge-r { --safe-r: calc(var(--bleed, 4) * var(--q)); }
+.tile.edge-t { --safe-t: calc(var(--bleed, 4) * var(--q)); }
+.tile.edge-b { --safe-b: calc(var(--bleed, 4) * var(--q)); }
+
+/* ── Compositions: one per shot (or per tile) ─────────────────────────────── */
+
+/* Hero: a line on top, the work below it, running off the bottom edge (.center: both centred as a block, nothing running off). */
+.c-hero { display: flex; flex-direction: column; align-items: center; }
+.c-hero.center { justify-content: center; }
+:is(.shot, .tile, .safe).c-hero.center > .top { margin-top: 0; }
+:is(.shot, .tile, .safe).c-hero > .top { text-align: center; margin-top: calc(var(--m) * 1.25); }
+:is(.shot, .tile, .safe).c-hero > .plate { width: var(--plate-w, 78cqw); flex: none; margin-top: calc(var(--m) * 0.9); }
+
+/* Float: the work whole, in the middle, with room round it. */
+.c-float { display: grid; place-items: center; }
+.c-float > .plate > img, .c-float > .plate > video { width: auto; max-width: var(--plate-w, 80cqw); max-height: var(--plate-h, 78cqh); }
+
+/* Detail: one component of the work, large, on the field (grab it alone with --selector). */
+.c-detail { display: grid; place-items: center; }
+.c-detail > .plate { width: var(--plate-w, 58cqw); }
+
+/*
+ * Closeup: the camera in close on one part of the work, edge to edge.
+ *   <div class="lens" style="--zoom: 2.4; --fx: 0.62; --fy: 0.35"><img></div>
+ */
+.c-closeup > .lens { position: absolute; inset: 0; overflow: hidden; }
+.c-closeup > .lens > img, .c-closeup > .lens > video {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--zoom, 2) * 100cqw);
+  max-width: none;
+  transform: translate(calc(var(--fx, 0.5) * -100%), calc(var(--fy, 0.5) * -100%));
+}
+
+/* Tilt: the work laid back in space, running off the edges. <div class="space"><div class="plate">… */
+.c-tilt > .space { position: absolute; inset: 0; display: grid; place-items: center; perspective: 300cqmin; }
+.c-tilt .space > .plate {
+  width: var(--plate-w, 92cqw);
+  transform: translate(var(--tx, 4cqw), var(--ty, 10cqh)) rotateX(var(--rx, 28deg)) rotateY(var(--ry, 0deg)) rotateZ(var(--rz, -14deg));
+}
+
+/*
+ * Stack: layers pulled apart, seen from above (.c-stack.drawn outlines them in ink, like a technical
+ * drawing): an exploded view of a product, a page and its parts, a system's levels.
+ *   <div class="layers"><div class="plate" style="--i:0">…</div><div class="plate" style="--i:1">…</div>…</div>
+ */
+.c-stack > .layers {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--plate-w, 52cqw);
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateX(var(--rx, 54deg)) rotateZ(var(--rz, -38deg));
+}
+.c-stack > .layers > .plate { position: absolute; inset: 0 auto auto 0; width: 100%; transform: translateZ(calc(var(--i, 0) * var(--gap, 11cqmin))); }
+.c-stack > .layers > .plate:first-child { position: relative; }
+.c-stack.drawn > .layers > .plate { outline: 1px solid var(--ink); outline-offset: -1px; }
+
+/* Split: two versions of the same work side by side, each running off the bottom. Two .half. */
+.c-split { display: grid; grid-template-columns: 1fr 1fr; }
+.c-split > .half { position: relative; overflow: hidden; display: flex; justify-content: center; padding-top: var(--top, 16cqh); }
+.c-split > .half > .plate { width: var(--plate-w, 82%); flex: none; }
+
+/*
+ * Poster: type is the picture. Children stack from the head to the foot, the margin in; put an
+ * .art (an image, the atom, a generative layer) between them to fill the middle, or run it off
+ * an edge with .art.bleed.
+ */
+.c-poster { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
+/* :is(.shot, .tile, .safe) so these outrank the type rules' own margin: 0 further down. */
+:is(.shot, .tile, .safe).c-poster > * { margin-inline: var(--m); }
+:is(.shot, .tile, .safe).c-poster > :first-child { margin-top: var(--m); }
+:is(.shot, .tile, .safe).c-poster > :last-child { margin-bottom: var(--m); }
+:is(.shot, .tile, .safe).c-poster > .art { align-self: stretch; flex: 1; position: relative; margin-block: var(--m); }
+:is(.shot, .tile, .safe).c-poster > .art.bleed { margin-inline: 0; margin-bottom: 0; }
+
+/* Lockup: the mark alone, in the middle. */
+.c-lockup { display: grid; place-items: center; }
+.c-lockup > .mark { width: var(--mark-w, 30cqmin); color: var(--ink); }
+.c-lockup > .mark > svg, .c-lockup > .mark > img { width: 100%; height: auto; }
+
+/* Phone: a plain handset round a tall plate. <div class="phone"><img></div> */
+.phone {
+  position: relative;
+  width: var(--phone-w, 30cqh);
+  aspect-ratio: 9 / 19.5;
+  padding: 1.1%;
+  border-radius: 13% / 6%;
+  background: linear-gradient(145deg, #2a2a2c, #0e0e0f 40%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+.phone > img, .phone > video { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 12% / 5.5%; }
+
+/* ── Parts that applications are made of ──────────────────────────────────── */
+
+/* A site's top bar, inside a web-section tile: wordmark, a few links, a button. */
+.nav {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: flex;
+  align-items: center;
+  gap: 4cqmin;
+  padding: 3.2cqmin var(--m);
+  font-size: var(--size, 2.3cqmin);
+}
+.nav > :first-child { margin-right: auto; }
+.nav > a:not(.btn), .nav > span:not(.btn) { color: inherit; text-decoration: none; }
+
+/* A button as the brand draws one. --btn-radius 999px for a pill, a few cqmin for a rounded box. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.72em 1.2em;
+  border-radius: var(--btn-radius, 999px);
+  background: var(--btn, var(--ink));
+  color: var(--btn-ink, var(--field));
+  font-size: var(--size, 2.3cqmin);
+  line-height: 1;
+  white-space: nowrap;
+}
+.btn.outline { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+
+/* A small label in mono capitals: a version, a figure number, a date, a file name. Real ones. */
+/* Never under --label-min (12px): in a small board tile, 1.7cqmin is unreadable. For one size across
+   tiles of different sizes, set --size from the shot: calc(1.4 * var(--q)). */
+.label {
+  font-family: var(--font-mono);
+  font-size: max(var(--size, 1.7cqmin), var(--label-min, 12px));
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--label, var(--ink));
+}
+.label.boxed { display: inline-block; padding: 0.35em 0.55em; box-shadow: inset 0 0 0 1px currentColor; }
+.label.filled { display: inline-block; padding: 0.35em 0.55em; background: var(--accent); color: var(--night); }
+
+.rule { height: 1px; background: var(--line); border: 0; margin: 0; }
+.rule.dashed { background: none; border-top: 1px dashed var(--line); }
+.hair { box-shadow: inset 0 0 0 1px var(--line); }
+
+/* A layer for generative.js to draw into: fills its parent unless sized. */
+.gen { position: absolute; inset: 0; color: var(--ink); }
+.gen.inline { position: relative; inset: auto; }
+
+/* ── Type ─────────────────────────────────────────────────────────────────── */
+
+.headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  font-size: var(--size, 9cqmin);
+  line-height: var(--leading, 1);
+  text-wrap: balance;
+  max-width: var(--measure, 16ch);
+}
+.lede {
+  margin: 0;
+  font-size: var(--size, 2.6cqmin);
+  line-height: 1.35;
+  color: var(--ink-2);
+  text-wrap: pretty;
+  max-width: var(--measure, 34ch);
+}
+.meta { font-size: var(--size, 2cqmin); line-height: 1.25; color: var(--ink-2); }
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  font-size: var(--size, 3cqmin);
+  line-height: 1;
+  color: var(--ink);
+}
+.wordmark > svg, .wordmark > img { height: 1em; width: auto; }
+.mono { font-family: var(--font-mono); }
+
+/* Pins: something at a corner, the margin in. */
+.pin-tl, .pin-tr, .pin-bl, .pin-br { position: absolute; z-index: 10; }
+.pin-tl { top: var(--m); left: var(--m); }
+.pin-tr { top: var(--m); right: var(--m); text-align: right; }
+.pin-bl { bottom: var(--m); left: var(--m); }
+.pin-br { bottom: var(--m); right: var(--m); text-align: right; }
+
+/* ── Motion: played by film.mjs on the film's clock, shown finished in stills ── */
+
+/* Comes in: rises a little and settles on a spring. --d delays it. */
+.in { animation: showcase-in 0.9s var(--spring) var(--d, 0s) both; }
+@keyframes showcase-in {
+  from { opacity: 0; translate: 0 4cqh; scale: 0.985; }
+  40% { opacity: 1; }
+}
+.in-fade { animation: showcase-fade 0.8s var(--ease-out) var(--d, 0s) both; }
+@keyframes showcase-fade { from { opacity: 0; } }
+
+/* Floats: a slow breath up and down, a whole period every --period, so a take of that length loops. */
+.float { animation: showcase-float var(--period, 6s) var(--ease-in-out) infinite; }
+@keyframes showcase-float { 50% { translate: 0 -1.2cqh; } }

@@ -1,0 +1,335 @@
+{
+  "description": "Which of Claude's permission_suggestions Yaap offers as 'always allow', and their wording. Reference: always_allow_options and describe_always_allow in bridge/src/protocol.rs. Only addRules entries are offered; send the chosen option back unchanged as updatedPermissions.",
+  "cases": [
+    {
+      "name": "as recorded in Phase 0 (Desktop app, Bash touch): only the addRules entry is offered",
+      "permission_suggestions": [
+        {
+          "type": "addRules",
+          "rules": [
+            {
+              "toolName": "Bash",
+              "ruleContent": "touch test-14.txt"
+            }
+          ],
+          "behavior": "allow",
+          "destination": "localSettings"
+        },
+        {
+          "type": "addDirectories",
+          "directories": [
+            "/Users/you/yaap-playground"
+          ],
+          "destination": "session"
+        },
+        {
+          "type": "setMode",
+          "mode": "acceptEdits",
+          "destination": "session"
+        }
+      ],
+      "options": [
+        {
+          "option": {
+            "type": "addRules",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "touch test-14.txt"
+              }
+            ],
+            "behavior": "allow",
+            "destination": "localSettings"
+          },
+          "text": "Always allow `touch test-14.txt` in this project (just you)"
+        }
+      ]
+    },
+    {
+      "name": "no suggestions",
+      "permission_suggestions": [],
+      "options": []
+    },
+    {
+      "name": "each destination in plain words",
+      "permission_suggestions": [
+        {
+          "type": "addRules",
+          "rules": [
+            {
+              "toolName": "Bash",
+              "ruleContent": "npm test"
+            }
+          ],
+          "behavior": "allow",
+          "destination": "session"
+        },
+        {
+          "type": "addRules",
+          "rules": [
+            {
+              "toolName": "Bash",
+              "ruleContent": "npm test"
+            }
+          ],
+          "behavior": "allow",
+          "destination": "projectSettings"
+        },
+        {
+          "type": "addRules",
+          "rules": [
+            {
+              "toolName": "Bash",
+              "ruleContent": "npm test"
+            }
+          ],
+          "behavior": "allow",
+          "destination": "userSettings"
+        }
+      ],
+      "options": [
+        {
+          "option": {
+            "type": "addRules",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "npm test"
+              }
+            ],
+            "behavior": "allow",
+            "destination": "session"
+          },
+          "text": "Always allow `npm test` for this session"
+        },
+        {
+          "option": {
+            "type": "addRules",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "npm test"
+              }
+            ],
+            "behavior": "allow",
+            "destination": "projectSettings"
+          },
+          "text": "Always allow `npm test` in this project (shared with the team)"
+        },
+        {
+          "option": {
+            "type": "addRules",
+            "rules": [
+              {
+                "toolName": "Bash",
+                "ruleContent": "npm test"
+              }
+            ],
+            "behavior": "allow",
+            "destination": "userSettings"
+          },
+          "text": "Always allow `npm test` in all your projects"
+        }
+      ]
+    },
+    {
+      "name": "other tools in plain words where Yaap knows them, Tool(content) otherwise; a rule without content covers every call",
+      "permission_suggestions": [
+        {
+          "type": "addRules",
+          "rules": [
+            {
+              "toolName": "WebFetch",
+              "ruleContent": "domain:example.com"
+            }
+          ],
+          "behavior": "allow",
+          "destination": "userSettings"
+        },
+        {
+          "type": "addRules",
+          "rules": [
+            {
+              "toolName": "mcp__github__get_issue"
+            }
+          ],
+          "behavior": "allow",
+          "destination": "session"
+        }
+      ],
+      "options": [
+        {
+          "option": {
+            "type": "addRules",
+            "rules": [
+              {
+                "toolName": "WebFetch",
+                "ruleContent": "domain:example.com"
+              }
+            ],
+            "behavior": "allow",
+            "destination": "userSettings"
+          },
+          "text": "Always allow fetching pages from `example.com` in all your projects"
+        },
+        {
+          "option": {
+            "type": "addRules",
+            "rules": [
+              {
+                "toolName": "mcp__github__get_issue"
+              }
+            ],
+            "behavior": "allow",
+            "destination": "session"
+          },
+          "text": "Always allow every mcp__github__get_issue call for this session"
+        }
+      ]
+    },
+    {
+      "name": "reading outside the project, as recorded (CLI 2.1.332, Read /etc/hosts): each folder in plain words",
+      "permission_suggestions": [
+        {
+          "type": "addRules",
+          "rules": [
+            {
+              "toolName": "Read",
+              "ruleContent": "//etc/**"
+            }
+          ],
+          "behavior": "allow",
+          "destination": "session"
+        },
+        {
+          "type": "addRules",
+          "rules": [
+            {
+              "toolName": "Read",
+              "ruleContent": "//private/etc/**"
+            }
+          ],
+          "behavior": "allow",
+          "destination": "session"
+        }
+      ],
+      "options": [
+        {
+          "option": {
+            "type": "addRules",
+            "rules": [
+              {
+                "toolName": "Read",
+                "ruleContent": "//etc/**"
+              }
+            ],
+            "behavior": "allow",
+            "destination": "session"
+          },
+          "text": "Always allow reading anything in `/etc` for this session"
+        },
+        {
+          "option": {
+            "type": "addRules",
+            "rules": [
+              {
+                "toolName": "Read",
+                "ruleContent": "//private/etc/**"
+              }
+            ],
+            "behavior": "allow",
+            "destination": "session"
+          },
+          "text": "Always allow reading anything in `/private/etc` for this session"
+        }
+      ]
+    },
+    {
+      "name": "a web search, as recorded (CLI 2.1.332)",
+      "permission_suggestions": [
+        {
+          "type": "addRules",
+          "rules": [
+            {
+              "toolName": "WebSearch"
+            }
+          ],
+          "behavior": "allow",
+          "destination": "localSettings"
+        }
+      ],
+      "options": [
+        {
+          "option": {
+            "type": "addRules",
+            "rules": [
+              {
+                "toolName": "WebSearch"
+              }
+            ],
+            "behavior": "allow",
+            "destination": "localSettings"
+          },
+          "text": "Always allow web searches in this project (just you)"
+        }
+      ]
+    },
+    {
+      "name": "files by path: editing a folder, writing a file in the project",
+      "permission_suggestions": [
+        {
+          "type": "addRules",
+          "rules": [
+            {
+              "toolName": "Edit",
+              "ruleContent": "src/**"
+            }
+          ],
+          "behavior": "allow",
+          "destination": "session"
+        },
+        {
+          "type": "addRules",
+          "rules": [
+            {
+              "toolName": "Write",
+              "ruleContent": "./notes.txt"
+            }
+          ],
+          "behavior": "allow",
+          "destination": "localSettings"
+        }
+      ],
+      "options": [
+        {
+          "option": {
+            "type": "addRules",
+            "rules": [
+              {
+                "toolName": "Edit",
+                "ruleContent": "src/**"
+              }
+            ],
+            "behavior": "allow",
+            "destination": "session"
+          },
+          "text": "Always allow editing anything in `src` for this session"
+        },
+        {
+          "option": {
+            "type": "addRules",
+            "rules": [
+              {
+                "toolName": "Write",
+                "ruleContent": "./notes.txt"
+              }
+            ],
+            "behavior": "allow",
+            "destination": "localSettings"
+          },
+          "text": "Always allow writing `notes.txt` in this project (just you)"
+        }
+      ]
+    }
+  ]
+}

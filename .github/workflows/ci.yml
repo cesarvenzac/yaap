@@ -1,0 +1,45 @@
+# Everything that runs on Linux, on every push. Linux minutes count 1x on a
+# private repo; the Mac-only checks are in macos.yml, which runs less often.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md"]
+  pull_request:
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+
+# A newer push cancels the run it replaces: no minutes spent on old commits.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bridge and dev app
+        working-directory: bridge
+        run: |
+          cargo --version
+          cargo test --locked
+          cargo clippy --locked --all-targets -- -D warnings
+
+      - name: Plugin shim
+        run: bash plugin/test/yaap-hook.test.sh
+
+      - name: Go-public kit
+        run: bash scripts/test/go-public.test.sh
+
+      - name: Spike kit
+        run: |
+          node spike/test/popup.test.js
+          bash spike/test/hook.test.sh
+
+      - name: Site
+        run: python3 site/check.py

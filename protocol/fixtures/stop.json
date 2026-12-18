@@ -1,0 +1,16 @@
+{
+  "session_id": "11111111-2222-4333-8444-555555555555",
+  "transcript_path": "/Users/you/.claude/projects/-Users-you-demo/11111111-2222-4333-8444-555555555555.jsonl",
+  "cwd": "/Users/you/demo",
+  "scratchpad_dir": "/private/tmp/claude-501/-Users-you-demo/11111111-2222-4333-8444-555555555555/scratchpad",
+  "prompt_id": "66666666-7777-4888-9999-000000000000",
+  "permission_mode": "default",
+  "effort": {
+    "level": "medium"
+  },
+  "hook_event_name": "Stop",
+  "stop_hook_active": false,
+  "last_assistant_message": "I ran `touch made-by-yaap.txt` and it worked.",
+  "background_tasks": [],
+  "session_crons": []
+}

@@ -1,0 +1,30 @@
+/* Yaap's identity as tokens (brand/direction.md). The set (brand/set.html) uses these values;
+   the panel's own colours are in design/README.md, Look. */
+:root {
+  /* Neutrals */
+  --yaap-ink: #17171A;      /* the dark neutral: dark fields, text */
+  --yaap-tile: #E9ECF1;     /* the light neutral: the icon's tile, light fields */
+  --yaap-white: #FFFFFF;    /* the panel's surface, inside product cards */
+  --yaap-ink-2: #6B6A66;    /* the one secondary text colour */
+
+  /* The accent */
+  --yaap-blue: #3573FF;     /* the mark, Allow, open eyes, accent fields */
+
+  /* The eye's blues: only together, with Yaap blue, in rows of eyes */
+  --yaap-mist: #C9D9FB;
+  --yaap-cornflower: #8FB0FF;
+  --yaap-deep: #1F4FD6;
+
+  /* Type */
+  --yaap-font-display: "Geist", ui-sans-serif, sans-serif;   /* 500, tracking -0.02em */
+  --yaap-font-text: "Geist", ui-sans-serif, sans-serif;      /* 400 */
+  --yaap-font-mono: "Geist Mono", ui-monospace, monospace;   /* 400, 500; capitals for labels */
+  --yaap-display-weight: 500;
+  --yaap-display-tracking: -0.02em;
+
+  /* The atom: the ツ's eye, its long axis at 21.8° from upright, 136 units wide (brand/yaap.js).
+     Shut: a round-ended line across its width, 37 % of the width thick. Wide: scaled by 1.14. */
+  --yaap-eye-slant: 21.8deg;
+  --yaap-eye-shut-thickness: 0.37;
+  --yaap-eye-wide: 1.14;
+}

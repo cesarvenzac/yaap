@@ -1,0 +1,10 @@
+{
+  "name": "yaap",
+  "version": "0.1.2",
+  "description": "Approve Claude Code's permission requests and answer its questions from Yaap's floating panel, without switching back to Claude. Needs the Yaap app; without it, Claude Code behaves as usual.",
+  "author": { "name": "cesarvenzac" },
+  "homepage": "https://github.com/cesarvenzac/yaap",
+  "repository": "https://github.com/cesarvenzac/yaap",
+  "license": "MIT",
+  "keywords": ["permissions", "approval", "notifications", "macos"]
+}

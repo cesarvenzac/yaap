@@ -1,0 +1,517 @@
+{
+  "description": "When a pending card is withdrawn because its request was dealt with in Claude. Reference: bridge/src/cards.rs. Every app must give the same answer for every case. settles: toolRan | sessionMovedOn | sessionIdle | null (keep the card).",
+  "cases": [
+    {
+      "name": "the same call running settles it",
+      "request": {
+        "session_id": "s1",
+        "hook_event_name": "PermissionRequest",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "touch a.txt",
+          "description": "Create a.txt"
+        }
+      },
+      "requestSentAt": 10,
+      "event": {
+        "session_id": "s1",
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "touch a.txt",
+          "description": "Create a.txt"
+        }
+      },
+      "eventSentAt": 11,
+      "settles": "toolRan"
+    },
+    {
+      "name": "the same call failing settles it",
+      "request": {
+        "session_id": "s1",
+        "hook_event_name": "PermissionRequest",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "touch a.txt",
+          "description": "Create a.txt"
+        }
+      },
+      "requestSentAt": 10,
+      "event": {
+        "session_id": "s1",
+        "hook_event_name": "PostToolUseFailure",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "touch a.txt",
+          "description": "Create a.txt"
+        }
+      },
+      "eventSentAt": 11,
+      "settles": "toolRan"
+    },
+    {
+      "name": "another call running does not",
+      "request": {
+        "session_id": "s1",
+        "hook_event_name": "PermissionRequest",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "touch a.txt",
+          "description": "Create a.txt"
+        }
+      },
+      "requestSentAt": 10,
+      "event": {
+        "session_id": "s1",
+        "hook_event_name": "PostToolUse",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "ls"
+        }
+      },
+      "eventSentAt": 11,
+      "settles": null
+    },
+    {
+      "name": "the next PreToolUse does not (parallel calls)",
+      "request": {
+        "session_id": "s1",
+        "hook_event_name": "PermissionRequest",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "touch a.txt",
+          "description": "Create a.txt"
+        }
+      },
+      "requestSentAt": 10,
+      "event": {
+        "session_id": "s1",
+        "hook_event_name": "PreToolUse",
+        "tool_name": "Read",
+        "tool_input": {
+          "file_path": "/a"
+        }
+      },
+      "eventSentAt": 11,
+      "settles": null
+    },
+    {
+      "name": "Stop settles it",
+      "request": {
+        "session_id": "s1",
+        "hook_event_name": "PermissionRequest",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "touch a.txt",
+          "description": "Create a.txt"
+        }
+      },
+      "requestSentAt": 10,
+      "event": {
+        "session_id": "s1",
+        "hook_event_name": "Stop"
+      },
+      "eventSentAt": 11,
+      "settles": "sessionMovedOn"
+    },
+    {
+      "name": "StopFailure settles it",
+      "request": {
+        "session_id": "s1",
+        "hook_event_name": "PermissionRequest",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "touch a.txt",
+          "description": "Create a.txt"
+        }
+      },
+      "requestSentAt": 10,
+      "event": {
+        "session_id": "s1",
+        "hook_event_name": "StopFailure"
+      },
+      "eventSentAt": 11,
+      "settles": "sessionMovedOn"
+    },
+    {
+      "name": "SessionEnd settles it",
+      "request": {
+        "session_id": "s1",
+        "hook_event_name": "PermissionRequest",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "touch a.txt",
+          "description": "Create a.txt"
+        }
+      },
+      "requestSentAt": 10,
+      "event": {
+        "session_id": "s1",
+        "hook_event_name": "SessionEnd",
+        "reason": "prompt_input_exit"
+      },
+      "eventSentAt": 11,
+      "settles": "sessionMovedOn"
+    },
+    {
+      "name": "a new prompt settles it",
+      "request": {
+        "session_id": "s1",
+        "hook_event_name": "PermissionRequest",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "touch a.txt",
+          "description": "Create a.txt"
+        }
+      },
+      "requestSentAt": 10,
+      "event": {
+        "session_id": "s1",
+        "hook_event_name": "UserPromptSubmit"
+      },
+      "eventSentAt": 11,
+      "settles": "sessionMovedOn"
+    },
+    {
+      "name": "idle_prompt settles it",
+      "request": {
+        "session_id": "s1",
+        "hook_event_name": "PermissionRequest",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "touch a.txt",
+          "description": "Create a.txt"
+        }
+      },
+      "requestSentAt": 10,
+      "event": {
+        "session_id": "s1",
+        "hook_event_name": "Notification",
+        "notification_type": "idle_prompt"
+      },
+      "eventSentAt": 11,
+      "settles": "sessionIdle"
+    },
+    {
+      "name": "permission_prompt does not",
+      "request": {
+        "session_id": "s1",
+        "hook_event_name": "PermissionRequest",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "touch a.txt",
+          "description": "Create a.txt"
+        }
+      },
+      "requestSentAt": 10,
+      "event": {
+        "session_id": "s1",
+        "hook_event_name": "Notification",
+        "notification_type": "permission_prompt"
+      },
+      "eventSentAt": 11,
+      "settles": null
+    },
+    {
+      "name": "another session's Stop does not",
+      "request": {
+        "session_id": "s1",
+        "hook_event_name": "PermissionRequest",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "touch a.txt",
+          "description": "Create a.txt"
+        }
+      },
+      "requestSentAt": 10,
+      "event": {
+        "session_id": "s2",
+        "hook_event_name": "Stop"
+      },
+      "eventSentAt": 11,
+      "settles": null
+    },
+    {
+      "name": "an event sent before the request does not",
+      "request": {
+        "session_id": "s1",
+        "hook_event_name": "PermissionRequest",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "touch a.txt",
+          "description": "Create a.txt"
+        }
+      },
+      "requestSentAt": 10,
+      "event": {
+        "session_id": "s1",
+        "hook_event_name": "Stop"
+      },
+      "eventSentAt": 9,
+      "settles": null
+    },
+    {
+      "name": "an event sent at the same millisecond does",
+      "request": {
+        "session_id": "s1",
+        "hook_event_name": "PermissionRequest",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "touch a.txt",
+          "description": "Create a.txt"
+        }
+      },
+      "requestSentAt": 10,
+      "event": {
+        "session_id": "s1",
+        "hook_event_name": "Stop"
+      },
+      "eventSentAt": 10,
+      "settles": "sessionMovedOn"
+    },
+    {
+      "name": "a request without a session never settles",
+      "request": {
+        "hook_event_name": "PermissionRequest"
+      },
+      "requestSentAt": 10,
+      "event": {
+        "session_id": "s1",
+        "hook_event_name": "Stop"
+      },
+      "eventSentAt": 11,
+      "settles": null
+    },
+    {
+      "name": "a question's own PreToolUse does not",
+      "request": {
+        "session_id": "s1",
+        "hook_event_name": "PreToolUse",
+        "tool_name": "AskUserQuestion",
+        "tool_use_id": "toolu_1",
+        "tool_input": {
+          "questions": [
+            {
+              "question": "Q?"
+            }
+          ]
+        }
+      },
+      "requestSentAt": 10,
+      "event": {
+        "session_id": "s1",
+        "hook_event_name": "PreToolUse",
+        "tool_name": "AskUserQuestion",
+        "tool_use_id": "toolu_1",
+        "tool_input": {
+          "questions": [
+            {
+              "question": "Q?"
+            }
+          ]
+        }
+      },
+      "eventSentAt": 10,
+      "settles": null
+    },
+    {
+      "name": "a question answered in Claude: same tool_use_id, input now has answers",
+      "request": {
+        "session_id": "s1",
+        "hook_event_name": "PreToolUse",
+        "tool_name": "AskUserQuestion",
+        "tool_use_id": "toolu_1",
+        "tool_input": {
+          "questions": [
+            {
+              "question": "Q?"
+            }
+          ]
+        }
+      },
+      "requestSentAt": 10,
+      "event": {
+        "session_id": "s1",
+        "hook_event_name": "PostToolUse",
+        "tool_name": "AskUserQuestion",
+        "tool_use_id": "toolu_1",
+        "tool_input": {
+          "questions": [
+            {
+              "question": "Q?"
+            }
+          ],
+          "answers": {
+            "Q?": "A"
+          }
+        }
+      },
+      "eventSentAt": 20,
+      "settles": "toolRan"
+    },
+    {
+      "name": "another question's tool running does not",
+      "request": {
+        "session_id": "s1",
+        "hook_event_name": "PreToolUse",
+        "tool_name": "AskUserQuestion",
+        "tool_use_id": "toolu_1",
+        "tool_input": {
+          "questions": [
+            {
+              "question": "Q?"
+            }
+          ]
+        }
+      },
+      "requestSentAt": 10,
+      "event": {
+        "session_id": "s1",
+        "hook_event_name": "PostToolUse",
+        "tool_name": "AskUserQuestion",
+        "tool_use_id": "toolu_2",
+        "tool_input": {
+          "questions": [
+            {
+              "question": "Q?"
+            }
+          ]
+        }
+      },
+      "eventSentAt": 20,
+      "settles": null
+    },
+    {
+      "name": "a question from PermissionRequest is settled by its questions running, with answers added",
+      "request": {
+        "session_id": "s1",
+        "hook_event_name": "PermissionRequest",
+        "tool_name": "AskUserQuestion",
+        "tool_input": {
+          "questions": [
+            {
+              "question": "Which colour do you like?",
+              "header": "Colour",
+              "options": [
+                {
+                  "label": "Crimson",
+                  "description": "A deep, saturated red."
+                },
+                {
+                  "label": "Teal",
+                  "description": "A blue-green shade."
+                },
+                {
+                  "label": "Amber",
+                  "description": "A warm orange-yellow."
+                }
+              ],
+              "multiSelect": false
+            }
+          ]
+        }
+      },
+      "requestSentAt": 10,
+      "event": {
+        "session_id": "s1",
+        "hook_event_name": "PostToolUse",
+        "tool_name": "AskUserQuestion",
+        "tool_input": {
+          "questions": [
+            {
+              "question": "Which colour do you like?",
+              "header": "Colour",
+              "options": [
+                {
+                  "label": "Crimson",
+                  "description": "A deep, saturated red."
+                },
+                {
+                  "label": "Teal",
+                  "description": "A blue-green shade."
+                },
+                {
+                  "label": "Amber",
+                  "description": "A warm orange-yellow."
+                }
+              ],
+              "multiSelect": false
+            }
+          ],
+          "answers": {
+            "Which colour do you like?": "Teal"
+          }
+        },
+        "tool_use_id": "toolu_01QUESTION"
+      },
+      "eventSentAt": 20,
+      "settles": "toolRan"
+    },
+    {
+      "name": "a question from PermissionRequest is not settled by another question running",
+      "request": {
+        "session_id": "s1",
+        "hook_event_name": "PermissionRequest",
+        "tool_name": "AskUserQuestion",
+        "tool_input": {
+          "questions": [
+            {
+              "question": "Which colour do you like?",
+              "header": "Colour",
+              "options": [
+                {
+                  "label": "Crimson",
+                  "description": "A deep, saturated red."
+                },
+                {
+                  "label": "Teal",
+                  "description": "A blue-green shade."
+                },
+                {
+                  "label": "Amber",
+                  "description": "A warm orange-yellow."
+                }
+              ],
+              "multiSelect": false
+            }
+          ]
+        }
+      },
+      "requestSentAt": 10,
+      "event": {
+        "session_id": "s1",
+        "hook_event_name": "PostToolUse",
+        "tool_name": "AskUserQuestion",
+        "tool_input": {
+          "questions": [
+            {
+              "question": "Which fruit do you like?",
+              "header": "Colour",
+              "options": [
+                {
+                  "label": "Crimson",
+                  "description": "A deep, saturated red."
+                },
+                {
+                  "label": "Teal",
+                  "description": "A blue-green shade."
+                },
+                {
+                  "label": "Amber",
+                  "description": "A warm orange-yellow."
+                }
+              ],
+              "multiSelect": false
+            }
+          ],
+          "answers": {
+            "Which colour do you like?": "Teal"
+          }
+        },
+        "tool_use_id": "toolu_01QUESTION"
+      },
+      "eventSentAt": 20,
+      "settles": null
+    }
+  ]
+}

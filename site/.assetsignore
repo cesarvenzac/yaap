@@ -1,0 +1,6 @@
+# Not served: the site's own tools and notes (site/README.md, Publishing). `npm run site:deploy`
+# copies site/ without these before it uploads, and Cloudflare reads this file too.
+.assetsignore
+tools/
+README.md
+*.py

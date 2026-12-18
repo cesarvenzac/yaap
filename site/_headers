@@ -1,0 +1,12 @@
+# Headers on every response Cloudflare serves (site/README.md, Publishing).
+# The policy lets the pages load nothing from elsewhere but Deisk's counter (its script, and
+# where it sends what it counts: yaap.deisk.app alone), as privacy.html says. The two
+# inline scripts (the theme switch in every page's head, and the identity page's module) are
+# allowed by their hashes: site/check.py fails if a script changes and its hash isn't here.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://yaap.deisk.app 'sha256-5wQCWARiObwdFGtUocYUjLs7/+6T6HDkVGxGlj0lLew=' 'sha256-dxL+z/OhK+uMUxXxmasRpGmozXNDdPFrdYfBgWtzQ4s='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://yaap.deisk.app; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000

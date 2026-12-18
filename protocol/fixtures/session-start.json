@@ -1,0 +1,8 @@
+{
+  "session_id": "11111111-2222-4333-8444-555555555555",
+  "transcript_path": "/Users/you/.claude/projects/-Users-you-demo/11111111-2222-4333-8444-555555555555.jsonl",
+  "cwd": "/Users/you/demo",
+  "scratchpad_dir": "/private/tmp/claude-501/-Users-you-demo/11111111-2222-4333-8444-555555555555/scratchpad",
+  "hook_event_name": "SessionStart",
+  "source": "startup"
+}

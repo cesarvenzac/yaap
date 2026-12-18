@@ -1,0 +1,21 @@
+{
+  "name": "yaap",
+  "owner": {
+    "name": "cesarvenzac"
+  },
+  "metadata": {
+    "description": "Plugins for Yaap, a floating approval panel for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "yaap",
+      "source": "./plugin",
+      "description": "Approve Claude Code's permission requests and answer its questions from Yaap's floating panel. Needs the Yaap app."
+    },
+    {
+      "name": "yaap-spike",
+      "source": "./spike/plugin",
+      "description": "Phase 0 test kit: records hook calls and shows a test approval dialog. For development only."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "session_id": "11111111-2222-4333-8444-555555555555",
+  "transcript_path": "/Users/you/.claude/projects/-Users-you-demo/11111111-2222-4333-8444-555555555555.jsonl",
+  "cwd": "/Users/you/demo",
+  "scratchpad_dir": "/private/tmp/claude-501/-Users-you-demo/11111111-2222-4333-8444-555555555555/scratchpad",
+  "prompt_id": "66666666-7777-4888-9999-000000000000",
+  "permission_mode": "plan",
+  "effort": {
+    "level": "medium"
+  },
+  "hook_event_name": "PermissionRequest",
+  "tool_name": "ExitPlanMode",
+  "tool_input": {
+    "plan": "# Plan: Add README.md to demo\n\n## Context\nThe folder has no README. Add a short one describing each file. Contents found:\n- `demo.ipynb`: one code cell, `print(2)`\n- `notes.txt`: three lines on green, black and oolong tea\n- `made-by-yaap-1.txt`, `made-by-yaap-2.txt`: empty placeholder files\n\n## Steps\n1. Create `/Users/you/demo/README.md` with a title (`# demo`) and a one-line purpose (\"A small scratch folder for experiments.\").\n2. Add a \"Files\" section with one bullet each for `demo.ipynb` (a minimal notebook that prints `2`) and `notes.txt` (short notes on how green, black and oolong tea differ).\n3. Add bullets for `made-by-yaap-1.txt` and `made-by-yaap-2.txt` that call them empty placeholder files.\n4. Keep the README under about 15 lines. Don't touch any other file.\n5. Verify: read the README back and run `ls` to confirm every file in the folder is listed and described accurately.\n",
+    "planFilePath": "/Users/you/.claude/plans/plan-add-a-readme.md"
+  }
+}

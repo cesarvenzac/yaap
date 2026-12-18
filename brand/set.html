@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Yaap · identity</title>
+<!--
+  Yaap's identity as a set (brand/direction.md): each <section data-shot="id"> is a page of the
+  brand book or an application, shot at 2× by the identity skill's shoot.mjs into brand/out/.
+  The ツ, its eye and the drawn name come from yaap.js: the mark's own outlines, never redrawn.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=block" rel="stylesheet">
+<link rel="stylesheet" href="set.css">
+<style>
+:root {
+  --tile: #E9ECF1;   /* the light neutral: the icon's tile */
+  --white: #FFFFFF;  /* the panel's own surface, inside product cards */
+  --field: var(--tile);
+  --paper: var(--tile);
+  --night: #17171A;  /* the dark neutral: Ink */
+  --ink: #17171A;
+  --ink-2: #6B6A66;
+  --night-ink: var(--tile);
+  --night-ink-2: #A3A29E;
+  --accent: #3573FF; /* Yaap blue, the one accent */
+  --accent-ink: #FFFFFF;
+  --accent-2: var(--accent);
+  --accent-3: var(--accent);
+  --board: #0E0E10;
+  --shut-light: #C4C8D0; /* a shut eye on light fields: Tile, darker */
+  --shut-dark: #3A3A42;  /* a shut eye on Ink */
+  --font-display: "Geist", ui-sans-serif, sans-serif;
+  --font-text: "Geist", ui-sans-serif, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.02em;
+  --grain: 0;
+  --radius: 1.6cqmin;
+}
+.f-white { --field: var(--white); background: var(--white); }
+.f-tile { --field: var(--tile); background: var(--tile); }
+.label { --size: calc(1.7 * var(--q)); }
+
+/* The atom and the mark (yaap.js). */
+svg[data-eye], svg[data-face], svg[data-name], svg[data-pair], [data-row] svg, [data-eyes] svg { display: block; overflow: visible; }
+.eye { transform-box: fill-box; transform-origin: 50% 50%; }
+.smile { transform-box: fill-box; transform-origin: 4% 96%; }
+
+/* The lockup: the ツ and the drawn name, in the site header's proportions (22 : 19, 7 apart). */
+.lockup { display: flex; align-items: center; gap: calc(var(--h) * 0.318); }
+.lockup > [data-face] { width: var(--h); height: var(--h); color: var(--accent); }
+.lockup > [data-name] { height: calc(var(--h) * 0.864); aspect-ratio: 2292 / 805; margin-top: calc(var(--h) * 0.136); color: var(--ink); }
+.lockup.on-color > [data-face], .lockup.on-color > [data-name] { color: var(--white); }
+
+/* A row of eyes (the ribbon, the queue) and a grid of them (what's waiting). */
+[data-row] { display: flex; gap: var(--gap, 0.6em); }
+[data-row] > svg { height: 100%; aspect-ratio: 260 / 345; }
+[data-eyes] { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: var(--gap, 1.2cqmin); }
+[data-eyes] > svg { width: 100%; aspect-ratio: 260 / 345; }
+[data-eyes] > .shut { color: var(--shut, var(--shut-light)); }
+[data-eyes] > :is(.open, .wide) { color: var(--accent); }
+
+/* Sizes of our own. */
+.s-ph { width: 1270px; height: 760px; --q: 7.6px; }       /* Product Hunt's gallery */
+.s-gh { width: 1280px; height: 640px; --q: 6.4px; }       /* GitHub's social preview */
+.s-readme { width: 1600px; height: 480px; --q: 4.8px; }   /* the README's banner */
+
+/* The panel's cards, redrawn in the identity's type and colours (--u: the card's unit). */
+.pc { --ink: #17171A; --ink-2: #6B6A66; --line: color-mix(in oklab, #17171A 14%, transparent); --u: var(--card-u, 1cqmin); width: calc(64 * var(--u)); background: var(--white); color: var(--ink); border-radius: calc(2.4 * var(--u)); overflow: hidden; font-family: var(--font-text); box-shadow: inset 0 0 0 1px var(--line); }
+.pc-strip { display: flex; align-items: baseline; justify-content: space-between; gap: calc(2 * var(--u)); padding: calc(3 * var(--u)) calc(3.8 * var(--u)); background: var(--tile); }
+.pc-strip .label { --size: calc(1.9 * var(--u)); --label-min: 0px; color: var(--ink-2); }
+.pc-strip b { font-weight: 500; font-size: calc(2.6 * var(--u)); letter-spacing: -0.01em; }
+.pc-body { padding: calc(3.6 * var(--u)) calc(3.8 * var(--u)) calc(3.2 * var(--u)); }
+.pc-kind { font-size: calc(2.2 * var(--u)); color: var(--ink-2); }
+.pc-title { margin-top: calc(0.8 * var(--u)); font-size: calc(3.6 * var(--u)); font-weight: 500; letter-spacing: -0.015em; line-height: 1.15; text-wrap: balance; }
+.pc-code, .pc-diff, .pc-args { margin-top: calc(2.6 * var(--u)); padding: calc(2.2 * var(--u)) calc(2.6 * var(--u)); border-radius: calc(1.4 * var(--u)); background: var(--tile); font: 400 calc(2.4 * var(--u)) / 1.55 var(--font-mono); white-space: nowrap; overflow: hidden; }
+.pc-code b { color: var(--accent); font-weight: 500; margin-right: 0.7em; }
+.pc-diff span { display: inline-block; width: 1.4em; color: var(--ink-2); }
+.pc-diff s { color: var(--ink-2); }
+.pc-diff b, .pc-args b { color: var(--accent); font-weight: 500; }
+.pc-args i { font-style: normal; color: var(--ink-2); }
+.pc-steps { margin: calc(2.2 * var(--u)) 0 0; padding-left: 1.3em; font-size: calc(2.4 * var(--u)); line-height: 1.5; }
+.pc-steps code { font: 400 0.92em var(--font-mono); background: var(--tile); padding: 0 0.3em; border-radius: 0.3em; }
+.pc-url { margin-top: calc(1.6 * var(--u)); font: 400 calc(2.2 * var(--u)) / 1.35 var(--font-mono); color: var(--ink-2); }
+.pc-opts { margin-top: calc(2.4 * var(--u)); display: grid; gap: calc(1.2 * var(--u)); }
+.pc-opt { display: flex; align-items: center; gap: calc(1.6 * var(--u)); padding: calc(1.6 * var(--u)) calc(2 * var(--u)); border-radius: calc(1.2 * var(--u)); box-shadow: inset 0 0 0 1px var(--line); font-size: calc(2.4 * var(--u)); }
+.pc-opt.on { box-shadow: inset 0 0 0 calc(0.28 * var(--u)) var(--accent); }
+.pc-opt i { flex: none; width: calc(2 * var(--u)); aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 30%, transparent); }
+.pc-opt.on i { box-shadow: inset 0 0 0 calc(0.6 * var(--u)) var(--accent); }
+.pc-opt em { font-style: normal; color: var(--ink-2); }
+.pc-opt kbd { margin-left: auto; font: 400 calc(2 * var(--u)) / 1 var(--font-mono); color: var(--ink-2); }
+.pc-foot { display: flex; align-items: center; gap: calc(1.6 * var(--u)); padding: calc(2.6 * var(--u)) calc(3.8 * var(--u)); box-shadow: inset 0 1px 0 var(--line); }
+.pc-foot .ans { margin-right: auto; font-size: calc(2.2 * var(--u)); color: var(--ink-2); white-space: nowrap; }
+.pc-btn { font-size: calc(2.4 * var(--u)); font-weight: 500; padding: calc(1.5 * var(--u)) calc(3 * var(--u)); border-radius: calc(1.3 * var(--u)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 18%, transparent); white-space: nowrap; }
+.pc-btn.allow { background: var(--accent); color: var(--white); box-shadow: none; padding-inline: calc(5.6 * var(--u)); }
+
+/* Keys, drawn flat: a hairline box and the key's lower edge. */
+.keys { display: flex; gap: var(--kgap, 3cqmin); }
+.key { width: var(--k, 20cqmin); aspect-ratio: 1; display: grid; place-items: center; border-radius: calc(var(--k, 20cqmin) * 0.16); box-shadow: inset 0 0 0 1px var(--line), inset 0 calc(var(--k, 20cqmin) * -0.07) 0 color-mix(in oklab, var(--ink) 10%, transparent); font: 500 calc(var(--k, 20cqmin) * 0.42) / 1 var(--font-display); }
+.key.hit { background: var(--accent); color: var(--white); box-shadow: inset 0 calc(var(--k, 20cqmin) * -0.07) 0 #1F4FD6; }
+.f-accent .key { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--white) 55%, transparent), inset 0 calc(var(--k, 20cqmin) * -0.07) 0 color-mix(in oklab, var(--white) 30%, transparent); color: var(--white); }
+.f-accent .key.hit { background: var(--white); color: var(--accent); box-shadow: inset 0 calc(var(--k, 20cqmin) * -0.07) 0 var(--tile); }
+
+/* The release ticket: the stub torn off along a row of shut eyes. */
+.ticket { --ink: #17171A; --ink-2: #6B6A66; --line: color-mix(in oklab, #17171A 18%, transparent); --accent: #3573FF; display: grid; grid-template-columns: 1fr auto 0.5fr; background: var(--tile); color: var(--ink); border-radius: 2cqmin; overflow: hidden; }
+.ticket > .main, .ticket > .stub { position: relative; padding: 5cqmin; }
+.ticket > .tear { width: 3.2cqmin; padding-block: 3cqmin; --gap: 2.2cqmin; --shut: var(--shut-light); }
+
+/* The queue: eyes in a row, each with what happened to it. */
+.queue { display: flex; justify-content: space-between; align-items: flex-start; }
+.queue > figure { margin: 0; display: grid; justify-items: center; gap: 4cqmin; }
+.queue svg { height: var(--eye-h, 30cqmin); aspect-ratio: 260 / 345; }
+.queue .shut { color: var(--shut-light); }
+.queue :is(.open, .wide) { color: var(--accent); }
+
+/* Stickers: kiss-cut, flat, white or in the palette, turned a little. */
+.sticker { position: absolute; left: var(--x); top: var(--y); width: var(--w); rotate: var(--r, 0deg); display: grid; place-items: center; background: var(--white); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 10%, transparent); }
+.sticker.round { aspect-ratio: 1; border-radius: 50%; }
+.sticker.pill { border-radius: 999px; padding: 2.2cqmin 4cqmin; width: auto; }
+.sticker.box { border-radius: 3cqmin; padding: 4cqmin; width: auto; }
+.shrug { font: 500 6cqmin / 1 var(--font-display); letter-spacing: -0.01em; display: flex; align-items: center; gap: 0.06em; white-space: nowrap; color: var(--ink); }
+.shrug svg { height: 0.95em; width: auto; color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- ═══ The brand book ═══ -->
+
+<section data-shot="cover" class="shot s-16x9 f-tile">
+  <span class="label pin-tl">Yaap · identity · v0.9 · 2026</span>
+  <svg data-pair style="position: absolute; right: -16cqmin; top: -30cqmin; height: 86cqmin; color: var(--accent)"></svg>
+  <div class="pin-bl" style="display: grid; gap: 4.5cqmin">
+    <div class="lockup" style="--h: 15cqmin"><svg data-face="awake"></svg><svg data-name></svg></div>
+    <p class="lede" style="--size: 3.4cqmin; color: var(--ink)">One glance. One answer.</p>
+  </div>
+</section>
+
+<section data-shot="idea" class="shot s-16x9 f-night">
+  <span class="label pin-tl" style="color: var(--night-ink)">The idea</span>
+  <div class="pin-bl" style="display: grid; gap: 3cqmin">
+    <h2 class="headline" style="--size: 9cqmin; --measure: 11ch">The corner of your eye.</h2>
+    <p class="lede" style="--size: 2.6cqmin; --measure: 40ch">Yaap waits in a corner of the screen. When Claude Code asks, it catches your eye there: one glance, one answer, and you're back to work.</p>
+  </div>
+  <div class="pin-tr" style="display: grid; justify-items: end; gap: 2.4cqmin">
+    <svg data-pair style="height: 16cqmin; color: var(--accent)"></svg>
+    <span class="label" style="color: var(--accent)">1 waiting</span>
+  </div>
+</section>
+
+<section data-shot="atom" class="shot s-16x9 c-grid f-tile" style="--cols: 4">
+  <div class="tile f-white"><span class="label pin-tl">Open</span><svg data-eye="open" style="position: absolute; left: 50%; top: 50%; translate: -50% -50%; height: 40cqmin; color: var(--accent)"></svg><span class="label pin-bl" style="color: var(--ink-2)">A request waits</span></div>
+  <div class="tile f-white"><span class="label pin-tl">Shut</span><svg data-eye="shut" style="position: absolute; left: 50%; top: 50%; translate: -50% -50%; height: 40cqmin; color: var(--accent)"></svg><span class="label pin-bl" style="color: var(--ink-2)">Nothing to do</span></div>
+  <div class="tile f-white"><span class="label pin-tl">Wide</span><svg data-eye="wide" style="position: absolute; left: 50%; top: 50%; translate: -50% -50%; height: 40cqmin; color: var(--accent)"></svg><span class="label pin-bl" style="color: var(--ink-2)">One just arrived</span></div>
+  <div class="tile f-white"><span class="label pin-tl">Together</span><svg data-face="awake" style="position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 64cqmin; color: var(--accent)"></svg><span class="label pin-bl" style="color: var(--ink-2)">The mark</span></div>
+</section>
+
+<section data-shot="expressions" class="shot s-16x9 c-grid f-tile" style="--cols: 5">
+  <div class="tile f-white"><span class="label pin-tl">Nothing waiting</span><svg data-face="doze" style="position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 72cqmin; color: var(--accent)"></svg><span class="label pin-bl" style="color: var(--ink-2)">Doze</span></div>
+  <div class="tile f-white"><span class="label pin-tl">Watching</span><svg data-face="awake" style="position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 72cqmin; color: var(--accent)"></svg><span class="label pin-bl" style="color: var(--ink-2)">Awake</span></div>
+  <div class="tile f-white"><span class="label pin-tl">A request</span><svg data-face="alert" style="position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 72cqmin; color: var(--accent)"></svg><span class="label pin-bl" style="color: var(--ink-2)">Alert</span></div>
+  <div class="tile f-white"><span class="label pin-tl">Allowed</span><svg data-face="wink" style="position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 72cqmin; color: var(--accent)"></svg><span class="label pin-bl" style="color: var(--ink-2)">Wink</span></div>
+  <div class="tile f-white"><span class="label pin-tl">All answered</span><svg data-face="smile" style="position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 72cqmin; color: var(--accent)"></svg><span class="label pin-bl" style="color: var(--ink-2)">Smile</span></div>
+</section>
+
+<section data-shot="colour" class="shot s-16x9 c-grid f-white" style="--cols: 6; grid-template-rows: repeat(2, 1fr)">
+  <div class="tile f-night" style="grid-column: span 3; grid-row: span 2"><span class="label pin-tl" style="color: var(--night-ink)">Ink · #17171A</span><span class="label pin-bl" style="color: var(--night-ink-2)">The dark neutral · dark fields, text</span></div>
+  <div class="tile f-tile" style="grid-column: span 2; grid-row: span 2"><span class="label pin-tl">Tile · #E9ECF1</span><span class="label pin-bl" style="color: var(--ink-2)">The light neutral · the icon's tile</span></div>
+  <div class="tile f-accent"><span class="label pin-tl" style="color: var(--white)">Blue · #3573FF</span><span class="label pin-bl" style="color: var(--white)">The one accent</span></div>
+  <div class="tile f-white" style="box-shadow: inset 0 0 0 1px var(--line)">
+    <span class="label pin-tl">The eye's blues</span>
+    <div data-row="4" style="position: absolute; left: var(--m); right: var(--m); top: 50%; translate: 0 -50%; height: 22cqmin; justify-content: space-between; --gap: 0"></div>
+    <span class="label pin-bl" style="color: var(--ink-2)">Only together</span>
+  </div>
+</section>
+
+<section data-shot="type" class="shot s-16x9 f-tile">
+  <span class="label pin-tl">Type</span>
+  <h2 class="headline" style="position: absolute; left: var(--m); top: 17cqmin; --size: 16cqmin; --measure: none">One glance.<br>One answer.</h2>
+  <div class="pin-bl" style="right: var(--m); display: grid; grid-template-columns: 1fr 2fr 1.3fr 1fr; gap: 2cqmin 6cqmin; align-items: end">
+    <span class="label">Display · Geist 500 · −0.02 em</span>
+    <span class="label">Text · Geist 400</span>
+    <span class="label">Mono · Geist Mono, capitals</span>
+    <span class="label">The name · drawn</span>
+    <span style="font: 500 7cqmin/1 var(--font-display); letter-spacing: -0.02em">Aa</span>
+    <span style="font: 400 2.6cqmin/1.35 var(--font-text); max-width: 40ch">Approve Claude Code's requests and answer its questions from a small panel, over any app.</span>
+    <span class="label" style="--size: 2.2cqmin; color: var(--ink-2)">web-app · main · 1/3<br>⌃⌥Y · v0.9</span>
+    <svg data-name style="height: 6cqmin; aspect-ratio: 2292 / 805"></svg>
+  </div>
+</section>
+
+<section data-shot="voice" class="shot s-16x9 f-night">
+  <span class="label pin-tl" style="color: var(--night-ink)">Voice · plain, calm, quick, a little wry</span>
+  <div style="position: absolute; left: var(--m); right: var(--m); bottom: var(--m); display: grid; grid-template-columns: 1fr auto; align-items: center">
+    <h3 class="headline" style="--size: 7cqmin; --measure: none; padding-block: 2.2cqmin; box-shadow: 0 1px 0 var(--line)">One glance. One answer.</h3>
+    <span class="label" style="color: var(--night-ink-2); padding-block: 2.2cqmin; box-shadow: 0 1px 0 var(--line); align-self: stretch; display: grid; align-items: center">The line</span>
+    <h3 class="headline" style="--size: 7cqmin; --measure: none; padding-block: 2.2cqmin; box-shadow: 0 1px 0 var(--line)">Never <span style="color: var(--accent)">⌘-Tab</span> to say yes.</h3>
+    <span class="label" style="color: var(--night-ink-2); padding-block: 2.2cqmin; box-shadow: 0 1px 0 var(--line); align-self: stretch; display: grid; align-items: center">Launch posts</span>
+    <h3 class="headline" style="--size: 7cqmin; --measure: none; padding-block: 2.2cqmin; box-shadow: 0 1px 0 var(--line)">It waits in the corner.</h3>
+    <span class="label" style="color: var(--night-ink-2); padding-block: 2.2cqmin; box-shadow: 0 1px 0 var(--line); align-self: stretch; display: grid; align-items: center">The idea, said</span>
+    <h3 class="headline" style="--size: 7cqmin; --measure: none; padding-top: 2.2cqmin">It stays on your Mac.</h3>
+    <span class="label" style="color: var(--night-ink-2); padding-top: 2.2cqmin">Privacy</span>
+  </div>
+</section>
+
+<section data-shot="mark" class="shot s-16x9 c-grid f-white" style="--cols: 4">
+  <div class="tile f-tile"><span class="label pin-tl">On tile</span><svg data-face="awake" style="position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 56cqmin; color: var(--accent)"></svg></div>
+  <div class="tile f-night"><span class="label pin-tl" style="color: var(--night-ink)">On ink</span><svg data-face="awake" style="position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 56cqmin; color: var(--accent)"></svg></div>
+  <div class="tile f-accent"><span class="label pin-tl" style="color: var(--white)">On blue</span><svg data-face="awake" style="position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 56cqmin; color: var(--white)"></svg></div>
+  <div class="tile f-tile">
+    <span class="label pin-tl">Menu bar · the Bold cut</span>
+    <div style="position: absolute; left: var(--m); top: 30%; display: grid; gap: 1.4cqmin">
+      <div style="display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; background: var(--white); border-radius: 6px; font: 500 13px/1 var(--font-text); width: max-content"><img src="mark/tsu-small.svg" alt="" style="height: 16px">3<span style="margin-left: 14px; color: var(--ink-2)">9:41</span></div>
+      <span class="label" style="color: var(--ink-2)">16 px, as it is</span>
+    </div>
+    <div style="position: absolute; left: var(--m); top: 52%; display: grid; gap: 1.4cqmin">
+      <div style="display: flex; align-items: center; gap: 18px; height: 72px; padding: 0 30px; background: var(--white); border-radius: 18px; font: 500 39px/1 var(--font-text); width: max-content"><img src="mark/tsu-small.svg" alt="" style="height: 48px">3<span style="margin-left: 42px; color: var(--ink-2)">9:41</span></div>
+      <span class="label" style="color: var(--ink-2)">×3</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ In motion ═══ -->
+
+<!-- The ツ's loop: dozing, a request catches its eye, it answers with a wink and a smile, calm again. -->
+<section data-shot="loop" class="shot s-16x9 f-tile c-lockup">
+  <svg id="loop-face" data-face="awake" style="width: 40%; color: var(--accent)"></svg>
+</section>
+
+<!-- The same, square, for Product Hunt's animated thumbnail (240×240). -->
+<section data-shot="ph-face" class="shot s-1x1 f-accent c-lockup">
+  <svg id="ph-face-face" data-face="awake" style="width: 58%; color: var(--white)"></svg>
+</section>
+
+<!-- ═══ Applications ═══ -->
+
+<section data-shot="desktop" class="shot s-16x9 f-tile">
+  <div class="lockup pin-tl" style="--h: 5cqmin"><svg data-face="awake"></svg><svg data-name></svg></div>
+  <div class="pin-bl" style="display: grid; gap: 3cqmin; max-width: 62cqmin">
+    <h1 class="headline" style="--size: 8.5cqmin; --measure: none">It waits in<br>the corner.</h1>
+    <p class="lede" style="--size: 2.4cqmin; --measure: 30ch">Claude Code's questions and permission requests, in a small panel over any app. One glance, one answer, back to work.</p>
+    <span class="label" style="color: var(--ink-2)">Terminal · Claude app · VS Code · Cursor</span>
+  </div>
+  <img class="plate cutout" src="plates/desktop.png" alt="" style="position: absolute; right: var(--m); top: 50%; translate: 0 -50%; width: 98cqmin; border-radius: 2.4cqmin">
+</section>
+
+<!-- The demo: the real hero panel answering three requests, filmed by the showcase skill's
+     film.mjs into this slot (brand/walk/, README "The demo"). -->
+<section data-shot="walk" class="shot s-16x9 f-tile">
+  <div class="lockup pin-tl" style="--h: 5cqmin"><svg data-face="awake"></svg><svg data-name></svg></div>
+  <div class="pin-bl" style="display: grid; gap: 3cqmin; max-width: 62cqmin">
+    <h1 class="headline" style="--size: 8.5cqmin; --measure: none">One glance.<br>One answer.</h1>
+    <p class="lede" style="--size: 2.4cqmin; --measure: 30ch">Claude Code's questions and permission requests, in a small panel over any app.</p>
+    <span class="label" style="color: var(--ink-2)">getyaap.com · free for Mac</span>
+  </div>
+  <div class="plate slot bare" style="--aspect: 1378 / 1512; position: absolute; right: calc(var(--m) + 6cqmin); top: 50%; translate: 0 -50%; height: 86cqmin; border-radius: 2.6cqmin; overflow: hidden"></div>
+</section>
+
+<section data-shot="kinds" class="shot s-16x9 f-accent">
+  <span class="label pin-tl" style="color: var(--white)">Every kind of request · six of nine</span>
+  <div style="position: absolute; left: var(--m); right: var(--m); top: 13cqmin; bottom: var(--m); display: grid; grid-template-columns: repeat(3, 1fr); gap: 4cqmin 5cqmin; align-items: center; justify-items: center; --card-u: 0.68cqmin">
+
+    <div class="pc" style="rotate: -1.5deg">
+      <div class="pc-strip"><b>web-app</b><span class="label">main · iTerm · 1/3</span></div>
+      <div class="pc-body"><div class="pc-kind">Bash command</div><div class="pc-title">Run the test suite, one file at a time</div><div class="pc-code"><b>$</b>npm test -- --runInBand</div></div>
+      <div class="pc-foot"><span class="ans">Answer in iTerm</span><span class="pc-btn">Deny</span><span class="pc-btn allow">Allow</span></div>
+    </div>
+
+    <div class="pc" style="rotate: 1deg">
+      <div class="pc-strip"><b>web-app</b><span class="label">main · iTerm</span></div>
+      <div class="pc-body"><div class="pc-kind">Edit · api.ts</div><div class="pc-title">Add retries to the API client</div>
+        <div class="pc-diff"><div><span>−</span>const retries = <s>1</s></div><div><span>+</span>const retries = <b>3</b></div><div><span>+</span><b>const backoffMs = 250</b></div></div></div>
+      <div class="pc-foot"><span class="ans">Answer in iTerm</span><span class="pc-btn">Deny</span><span class="pc-btn allow">Allow</span></div>
+    </div>
+
+    <div class="pc" style="rotate: -0.8deg">
+      <div class="pc-strip"><b>web-app</b><span class="label">main · Claude</span></div>
+      <div class="pc-body"><div class="pc-kind">Plan</div><div class="pc-title">Retry failed API calls</div>
+        <ol class="pc-steps"><li>Wrap <code>fetchJSON</code> in <code>withRetry</code></li><li>Retry network errors and 5xx</li><li>Test a flaky server with <code>msw</code></li></ol></div>
+      <div class="pc-foot" style="justify-content: flex-end"><span class="pc-btn">Keep planning</span><span class="pc-btn allow">Approve</span></div>
+    </div>
+
+    <div class="pc" style="rotate: 1.2deg">
+      <div class="pc-strip"><b>notes</b><span class="label">Terminal · 1/1</span></div>
+      <div class="pc-body"><div class="pc-kind">Question</div><div class="pc-title">Where should the notes app keep its data?</div>
+        <div class="pc-opts">
+          <div class="pc-opt on"><i></i>SQLite <em>One file</em><kbd>1</kbd></div>
+          <div class="pc-opt"><i></i>Postgres <em>A server</em><kbd>2</kbd></div>
+          <div class="pc-opt"><i></i>Plain files <em>Markdown</em><kbd>3</kbd></div>
+        </div></div>
+      <div class="pc-foot"><span class="ans">Answer in Terminal</span><span class="pc-btn allow">Send</span></div>
+    </div>
+
+    <div class="pc" style="rotate: -1.2deg">
+      <div class="pc-strip"><b>docs</b><span class="label">Claude</span></div>
+      <div class="pc-body"><div class="pc-kind">Web page</div><div class="pc-title">Read the release notes for Node 22</div><div class="pc-url">nodejs.org/en/blog/release/v22.0.0</div></div>
+      <div class="pc-foot"><span class="ans">Answer in Claude</span><span class="pc-btn">Deny</span><span class="pc-btn allow">Allow</span></div>
+    </div>
+
+    <div class="pc" style="rotate: 0.8deg">
+      <div class="pc-strip"><b>web-app</b><span class="label">main · Claude</span></div>
+      <div class="pc-body"><div class="pc-kind">github · create_issue</div><div class="pc-title">Open an issue about the flaky test</div>
+        <div class="pc-args"><i>title</i> <b>api.test.ts times out on CI</b><br><i>labels</i> flaky</div></div>
+      <div class="pc-foot"><span class="ans">Answer in Claude</span><span class="pc-btn">Deny</span><span class="pc-btn allow">Allow</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-shot="queue" class="shot s-16x9 f-white">
+  <span class="label pin-tl">The queue, left to right</span>
+  <div class="queue" style="position: absolute; left: var(--m); right: var(--m); top: 24cqmin; --eye-h: 32cqmin">
+    <figure><svg data-eye="shut" class="shut"></svg><span class="label" style="color: var(--ink-2)">Allowed</span></figure>
+    <figure><svg data-eye="shut" class="shut"></svg><span class="label" style="color: var(--ink-2)">Denied</span></figure>
+    <figure><svg data-eye="shut" class="shut"></svg><span class="label" style="color: var(--ink-2)">Answered in iTerm</span></figure>
+    <figure><svg data-eye="open" class="open"></svg><span class="label">Waiting</span></figure>
+    <figure><svg data-eye="open" class="open"></svg><span class="label">Waiting</span></figure>
+    <figure><svg data-eye="wide" class="wide"></svg><span class="label">Now</span></figure>
+  </div>
+  <p class="lede pin-bl" style="--size: 2.4cqmin; --measure: 60ch">Shut: answered. Open: waiting. Wide: the one in front. Three to go, one glance each.</p>
+</section>
+
+<section data-shot="wall" class="shot s-16x9 f-night">
+  <div data-eyes="22x9" data-open="27,74,113,151,166" data-wide="96" style="position: absolute; left: -3cqmin; top: -7cqmin; width: 184cqmin; --gap: 2.6cqmin 3.2cqmin; --shut: var(--shut-dark)"></div>
+  <div style="position: absolute; left: 0; bottom: 0; padding: 5cqmin var(--m) var(--m); background: var(--night); display: grid; gap: 2.4cqmin; border-top-right-radius: 2cqmin">
+    <h2 class="headline" style="--size: 9cqmin; --measure: none">Never ⌘-Tab<br>to say yes.</h2>
+    <span class="label" style="color: var(--night-ink-2)">Yaap · for Claude Code · free for Mac</span>
+  </div>
+</section>
+
+<section data-shot="og" class="shot s-og f-tile">
+  <div class="lockup pin-tl" style="--h: 9cqmin"><svg data-face="awake"></svg><svg data-name></svg></div>
+  <h1 class="headline pin-bl" style="--size: 15cqmin; --measure: none">One glance.<br>One answer.</h1>
+  <svg data-pair style="position: absolute; right: -20cqmin; top: -18cqmin; height: 76cqmin; color: var(--accent)"></svg>
+  <span class="label pin-br" style="--size: 2.6cqmin">For Claude Code · free · open source</span>
+</section>
+
+<section data-shot="github" class="shot s-gh f-tile">
+  <div class="lockup pin-tl" style="--h: 9cqmin"><svg data-face="awake"></svg><svg data-name></svg></div>
+  <h1 class="headline pin-bl" style="--size: 15cqmin; --measure: none">One glance.<br>One answer.</h1>
+  <svg data-pair style="position: absolute; right: -20cqmin; top: -18cqmin; height: 76cqmin; color: var(--accent)"></svg>
+  <span class="label pin-br" style="--size: 2.6cqmin">For Claude Code · free · open source</span>
+</section>
+
+<section data-shot="readme" class="shot s-readme f-tile">
+  <div class="pin-bl" style="display: grid; gap: 4cqmin">
+    <div class="lockup" style="--h: 16cqmin"><svg data-face="awake"></svg><svg data-name></svg></div>
+    <p class="lede" style="--size: 5cqmin; --measure: 44ch; color: var(--ink)">Approve Claude Code's requests and answer its questions from a small panel, over any app.</p>
+  </div>
+  <svg data-pair style="position: absolute; right: -18cqmin; top: -26cqmin; height: 100cqmin; color: var(--accent)"></svg>
+</section>
+
+<section data-shot="readme-dark" class="shot s-readme f-night">
+  <div class="pin-bl" style="display: grid; gap: 4cqmin">
+    <div class="lockup" style="--h: 16cqmin; --ink: var(--tile)"><svg data-face="awake"></svg><svg data-name></svg></div>
+    <p class="lede" style="--size: 5cqmin; --measure: 44ch; color: var(--tile)">Approve Claude Code's requests and answer its questions from a small panel, over any app.</p>
+  </div>
+  <svg data-pair style="position: absolute; right: -18cqmin; top: -26cqmin; height: 100cqmin; color: var(--accent)"></svg>
+</section>
+
+<section data-shot="x-header" class="shot s-banner f-tile">
+  <div data-row="16" data-states="o-oo-wo-o--oo-o" style="position: absolute; left: -8cqmin; right: -8cqmin; top: 50%; translate: 0 -50%; height: 40cqmin; --gap: 9cqmin"></div>
+  <span class="label pin-br" style="--size: 3.4cqmin">One glance. One answer.</span>
+</section>
+
+<section data-shot="poster" class="shot s-poster f-accent c-poster" style="--m: calc(4.5 * var(--q))">
+  <h1 class="headline" style="--size: 14cqmin; --measure: none; color: var(--white)">One glance.<br>One answer.</h1>
+  <svg data-pair style="position: absolute; left: 32cqmin; bottom: -24cqmin; height: 70cqmin; color: var(--white)"></svg>
+  <div style="display: grid; gap: 1cqmin">
+    <div class="lockup on-color" style="--h: 6.5cqmin"><svg data-face="awake"></svg><svg data-name></svg></div>
+    <span class="label" style="color: var(--white)">Public beta · 14 Dec 2026</span>
+  </div>
+</section>
+
+<section data-shot="poster-corner" class="shot s-poster f-night" style="--m: calc(4.5 * var(--q))">
+  <span class="label pin-tl" style="color: var(--night-ink)">Yaap · for Claude Code</span>
+  <img class="plate cutout" src="plates/panel.png" alt="" style="position: absolute; right: var(--m); top: var(--m); width: 44cqmin; border-radius: 1.6cqmin">
+  <h1 class="headline pin-bl" style="--size: 13cqmin; --measure: none">It waits<br>in the<br>corner.</h1>
+</section>
+
+<section data-shot="card" class="shot s-4x5 f-accent">
+  <span class="label pin-tl" style="color: var(--white)">Bash command · web-app</span>
+  <div class="pc" style="position: absolute; left: 50%; top: 50%; translate: -50% -50%; --u: 1.25cqmin">
+    <div class="pc-strip"><b>web-app</b><span class="label">main · iTerm · 1/3</span></div>
+    <div class="pc-body">
+      <div class="pc-kind">Bash command</div>
+      <div class="pc-title">Run the test suite, one file at a time</div>
+      <div class="pc-code"><b>$</b>npm test -- --runInBand</div>
+    </div>
+    <div class="pc-foot"><span class="ans">Answer in iTerm</span><span class="pc-btn">Deny</span><span class="pc-btn allow">Allow</span></div>
+  </div>
+  <span class="label pin-bl" style="color: var(--white)">↩ Allow · esc Answer in iTerm</span>
+</section>
+
+<section data-shot="keys" class="shot s-1x1 f-night">
+  <span class="label pin-tl" style="color: var(--night-ink)">Shortcut · ⌃⌥Y</span>
+  <div class="keys" style="position: absolute; left: var(--m); top: 24cqmin; --k: 22cqmin; --kgap: 3.5cqmin"><span class="key">⌃</span><span class="key">⌥</span><span class="key hit">Y</span></div>
+  <div class="pin-bl" style="display: grid; gap: 2.6cqmin">
+    <h2 class="headline" style="--size: 9cqmin; --measure: none">From any app.</h2>
+    <p class="lede" style="--size: 3cqmin; --measure: 30ch">Return allows. Escape answers in Claude. The number keys pick an answer.</p>
+  </div>
+</section>
+
+<section data-shot="ticket" class="shot s-16x9 f-night" style="display: grid; place-items: center">
+  <div class="ticket" style="width: 140cqmin; height: 62cqmin">
+    <div class="main">
+      <div class="lockup" style="--h: 6cqmin"><svg data-face="awake"></svg><svg data-name></svg></div>
+      <div style="position: absolute; left: 5cqmin; bottom: 4cqmin; display: grid; gap: 3cqmin">
+        <span class="label" style="color: var(--ink-2)">Admit one Mac</span>
+        <span style="font: 500 26cqmin/1.2 var(--font-display); letter-spacing: -0.03em; margin-bottom: -3cqmin">0.9</span>
+      </div>
+      <span class="label" style="position: absolute; right: 5cqmin; bottom: 5cqmin; text-align: right; color: var(--ink-2)">Public beta</span>
+    </div>
+    <div class="tear" data-eyes="1x9"></div>
+    <div class="stub" style="display: grid; align-content: space-between">
+      <span class="label">Mon 14 Dec 2026</span>
+      <span class="label" style="color: var(--ink-2); line-height: 1.6">Free<br>MIT<br>macOS 14+</span>
+    </div>
+  </div>
+</section>
+
+<section data-shot="stickers" class="shot s-4x5 f-tile">
+  <span class="label pin-tl">Stickers · for laptops</span>
+  <div class="sticker round" style="--x: 8cqmin; --y: 12cqmin; --w: 46cqmin; --r: -6deg"><svg data-face="awake" style="width: 64%; color: var(--accent)"></svg></div>
+  <div class="sticker round" style="--x: 60cqmin; --y: 10cqmin; --w: 32cqmin; --r: 7deg; background: var(--night)"><svg data-pair style="width: 56%; color: var(--accent)"></svg></div>
+  <div class="sticker pill" style="--x: 50cqmin; --y: 50cqmin; --r: -4deg"><span class="shrug">¯\_(<svg data-face="awake"></svg>)_/¯</span></div>
+  <div class="sticker box" style="--x: 8cqmin; --y: 66cqmin; --r: 3deg"><div class="keys" style="--k: 10cqmin; --kgap: 1.6cqmin"><span class="key">⌃</span><span class="key">⌥</span><span class="key hit">Y</span></div></div>
+  <div class="sticker round" style="--x: 62cqmin; --y: 72cqmin; --w: 28cqmin; --r: 9deg; background: var(--accent)"><svg data-face="doze" style="width: 62%; color: var(--white)"></svg></div>
+  <div class="sticker pill" style="--x: 7cqmin; --y: 99cqmin; --r: -2deg; background: var(--night)"><span style="font: 500 4.4cqmin/1 var(--font-display); color: var(--white); white-space: nowrap">Never ⌘-Tab to say yes.</span></div>
+  <div class="sticker box" style="--x: 60cqmin; --y: 104cqmin; --r: 3deg; padding: 3cqmin 4cqmin"><div class="lockup" style="--h: 6cqmin"><svg data-face="awake"></svg><svg data-name></svg></div></div>
+</section>
+
+<section data-shot="ph-hero" class="shot s-ph f-tile">
+  <div class="lockup pin-tl" style="--h: 5.4cqmin"><svg data-face="awake"></svg><svg data-name></svg></div>
+  <h1 class="headline pin-bl" style="--size: 9cqmin; --measure: none">It waits in<br>the corner.</h1>
+  <img class="plate cutout" src="plates/desktop.png" alt="" style="position: absolute; right: var(--m); top: 50%; translate: 0 -50%; width: 96cqmin; border-radius: 2.4cqmin">
+</section>
+
+<section data-shot="ph-kinds" class="shot s-ph f-accent">
+  <span class="label pin-tl" style="color: var(--white)">Every kind of request</span>
+  <div style="position: absolute; left: var(--m); right: var(--m); top: 50%; translate: 0 -45%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4cqmin; align-items: center; --card-u: 0.66cqmin">
+    <div class="pc" style="rotate: -2deg">
+      <div class="pc-strip"><b>web-app</b><span class="label">main · iTerm</span></div>
+      <div class="pc-body"><div class="pc-kind">Bash command</div><div class="pc-title">Run the test suite, one file at a time</div><div class="pc-code"><b>$</b>npm test -- --runInBand</div></div>
+      <div class="pc-foot"><span class="ans">Answer in iTerm</span><span class="pc-btn allow">Allow</span></div>
+    </div>
+    <div class="pc" style="rotate: 1deg">
+      <div class="pc-strip"><b>notes</b><span class="label">Terminal</span></div>
+      <div class="pc-body"><div class="pc-kind">Question</div><div class="pc-title">Where should the notes app keep its data?</div>
+        <div class="pc-opts"><div class="pc-opt on"><i></i>SQLite<kbd>1</kbd></div><div class="pc-opt"><i></i>Postgres<kbd>2</kbd></div><div class="pc-opt"><i></i>Plain files<kbd>3</kbd></div></div></div>
+      <div class="pc-foot"><span class="ans">Answer in Terminal</span><span class="pc-btn allow">Send</span></div>
+    </div>
+    <div class="pc" style="rotate: -1deg">
+      <div class="pc-strip"><b>web-app</b><span class="label">main · iTerm</span></div>
+      <div class="pc-body"><div class="pc-kind">Edit · api.ts</div><div class="pc-title">Add retries to the API client</div>
+        <div class="pc-diff"><div><span>−</span>const retries = <s>1</s></div><div><span>+</span>const retries = <b>3</b></div></div></div>
+      <div class="pc-foot"><span class="ans">Answer in iTerm</span><span class="pc-btn allow">Allow</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-shot="ph-private" class="shot s-ph f-accent">
+  <span class="label pin-tl" style="color: var(--white)">Privacy</span>
+  <h2 class="headline pin-bl" style="--size: 10cqmin; --measure: none; color: var(--white)">It stays on<br>your Mac.</h2>
+  <svg data-face="doze" style="position: absolute; right: var(--m); top: var(--m); width: 34cqmin; color: var(--white)"></svg>
+  <span class="label pin-br" style="color: var(--white); text-align: right">No account<br>no telemetry</span>
+</section>
+
+<section data-shot="board" class="shot s-board c-board" style="--cols: 5; --rows: 4; --board: #0E0E10">
+  <div class="canvas">
+    <!-- 1 · the line -->
+    <div class="tile f-accent edge-l edge-t" style="grid-column: 1 / 3; grid-row: 1">
+      <div class="safe">
+        <h3 class="headline pin-tl" style="--size: 13cqmin; --measure: none; color: var(--white)">One glance.<br>One answer.</h3>
+        <svg data-pair style="position: absolute; right: -14cqmin; bottom: -32cqmin; height: 84cqmin; color: var(--white)"></svg>
+      </div>
+    </div>
+    <!-- 2 · in its corner -->
+    <div class="tile f-tile edge-t" style="grid-column: 3 / 5; grid-row: 1 / 3">
+      <div class="safe"><img class="plate cutout" src="plates/desktop.png" alt="" style="position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 84cqmin; border-radius: 2.4cqmin"></div>
+    </div>
+    <!-- 3 · the lockup -->
+    <div class="tile f-white edge-t edge-r" style="grid-column: 5; grid-row: 1">
+      <div class="safe c-lockup"><div class="lockup" style="--h: 13cqmin"><svg data-face="awake"></svg><svg data-name></svg></div></div>
+    </div>
+    <!-- 4 · the wall -->
+    <div class="tile f-night edge-r" style="grid-column: 5; grid-row: 2 / 4">
+      <div class="safe">
+        <div data-eyes="5x8" data-open="7,23" data-wide="31" style="position: absolute; left: var(--m); right: var(--m); top: var(--m); --gap: 6cqmin 9cqmin; --shut: var(--shut-dark)"></div>
+      </div>
+    </div>
+    <!-- 5 · every kind -->
+    <div class="tile f-night edge-l" style="grid-column: 1 / 3; grid-row: 2 / 4">
+      <div class="safe">
+        <span class="label pin-tl" style="color: var(--night-ink); --size: calc(1.4 * var(--q))">Every kind of request</span>
+        <div style="position: absolute; left: var(--m); right: var(--m); top: 54%; translate: 0 -50%; display: grid; grid-template-columns: 1fr 1fr; gap: 5cqmin; align-items: center; --card-u: 0.66cqmin">
+          <div class="pc" style="rotate: -1.5deg">
+            <div class="pc-strip"><b>web-app</b><span class="label">main · iTerm</span></div>
+            <div class="pc-body"><div class="pc-kind">Edit · api.ts</div><div class="pc-title">Add retries to the API client</div>
+              <div class="pc-diff"><div><span>−</span>const retries = <s>1</s></div><div><span>+</span>const retries = <b>3</b></div><div><span>+</span><b>const backoffMs = 250</b></div></div></div>
+            <div class="pc-foot"><span class="ans">Answer in iTerm</span><span class="pc-btn">Deny</span><span class="pc-btn allow">Allow</span></div>
+          </div>
+          <div class="pc" style="rotate: 1.2deg">
+            <div class="pc-strip"><b>notes</b><span class="label">Terminal</span></div>
+            <div class="pc-body"><div class="pc-kind">Question</div><div class="pc-title">Where should the notes app keep its data?</div>
+              <div class="pc-opts"><div class="pc-opt on"><i></i>SQLite <em>One file</em><kbd>1</kbd></div><div class="pc-opt"><i></i>Postgres <em>A server</em><kbd>2</kbd></div><div class="pc-opt"><i></i>Plain files<kbd>3</kbd></div></div></div>
+            <div class="pc-foot"><span class="ans">Answer in Terminal</span><span class="pc-btn allow">Send</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 6 · the queue -->
+    <div class="tile f-white" style="grid-column: 3 / 5; grid-row: 3">
+      <span class="label pin-tl" style="--size: calc(1.4 * var(--q))">The queue</span>
+      <div class="queue" style="position: absolute; left: var(--m); right: var(--m); top: 50%; translate: 0 -40%; --eye-h: 30cqmin">
+        <figure><svg data-eye="shut" class="shut"></svg></figure><figure><svg data-eye="shut" class="shut"></svg></figure><figure><svg data-eye="shut" class="shut"></svg></figure>
+        <figure><svg data-eye="open" class="open"></svg></figure><figure><svg data-eye="open" class="open"></svg></figure><figure><svg data-eye="wide" class="wide"></svg></figure>
+      </div>
+    </div>
+    <!-- 7 · the keys -->
+    <div class="tile f-accent edge-l edge-b" style="grid-column: 1; grid-row: 4">
+      <div class="safe">
+        <div class="keys" style="position: absolute; left: var(--m); top: var(--m); --k: 22cqmin; --kgap: 4cqmin"><span class="key">⌃</span><span class="key">⌥</span><span class="key hit">Y</span></div>
+        <h3 class="headline pin-bl" style="--size: 11cqmin; --measure: none; color: var(--white)">From any app.</h3>
+      </div>
+    </div>
+    <!-- 8 · stickers -->
+    <div class="tile f-tile edge-b" style="grid-column: 2; grid-row: 4">
+      <div class="safe">
+        <div class="sticker round" style="--x: 10cqmin; --y: 8cqmin; --w: 52cqmin; --r: -6deg"><svg data-face="awake" style="width: 64%; color: var(--accent)"></svg></div>
+        <div class="sticker pill" style="--x: 24cqmin; --y: 66cqmin; --r: 5deg"><span class="shrug" style="font-size: 7cqmin">¯\_(<svg data-face="awake"></svg>)_/¯</span></div>
+      </div>
+    </div>
+    <!-- 9 · the ticket -->
+    <div class="tile f-night edge-b" style="grid-column: 3 / 5; grid-row: 4">
+      <div class="safe" style="display: grid; place-items: center">
+        <div class="ticket" style="width: 150cqmin; height: 64cqmin">
+          <div class="main">
+            <div class="lockup" style="--h: 6.4cqmin"><svg data-face="awake"></svg><svg data-name></svg></div>
+            <span style="position: absolute; left: 5cqmin; bottom: 2cqmin; font: 500 26cqmin/1.2 var(--font-display); letter-spacing: -0.03em">0.9</span>
+            <span class="label" style="position: absolute; right: 5cqmin; bottom: 5cqmin; color: var(--ink-2); --size: calc(1.3 * var(--q))">Public beta</span>
+          </div>
+          <div class="tear" data-eyes="1x9"></div>
+          <div class="stub" style="display: grid; align-content: space-between"><span class="label" style="--size: calc(1.3 * var(--q))">Mon 14 Dec 2026</span><span class="label" style="color: var(--ink-2); line-height: 1.6; --size: calc(1.3 * var(--q))">Free<br>MIT</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- 10 · it stays -->
+    <div class="tile f-accent edge-r edge-b" style="grid-column: 5; grid-row: 4">
+      <div class="safe">
+        <svg data-face="doze" style="position: absolute; right: var(--m); top: var(--m); width: 40cqmin; color: var(--white)"></svg>
+        <h3 class="headline pin-bl" style="--size: 11cqmin; --measure: none; color: var(--white)">It stays on<br>your Mac.</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- For export.mjs only (not shots): the atom and the pair as files, in Yaap blue and ink. -->
+<div class="exports" style="position: absolute; left: -4000px; top: 0; display: flex; gap: 40px">
+  <svg id="atom" data-eye style="height: 200px; color: #3573FF"></svg>
+  <svg id="atom-ink" data-eye style="height: 200px; color: #17171A"></svg>
+  <svg id="atom-shut" data-eye="shut" style="height: 200px; color: #3573FF"></svg>
+  <svg id="eyes" data-pair style="height: 200px; color: #3573FF"></svg>
+</div>
+
+<script type="module">
+  import { draw, loop } from "./yaap.js";
+  draw();
+  loop(document.querySelector("#loop-face"));
+  loop(document.querySelector("#ph-face-face"));
+</script>
+</body>
+</html>

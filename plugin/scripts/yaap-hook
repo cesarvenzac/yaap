@@ -1,0 +1,26 @@
+#!/bin/sh
+# yaap-hook: what the Yaap plugin's hooks run. It starts yaap-bridge from the
+# Yaap app. If the app isn't installed, it reads and discards the hook input
+# and exits 0 without output, so Claude Code behaves exactly as without Yaap.
+#
+#   yaap-hook permission | question | event
+#
+# Where it looks, in order:
+#   $YAAP_BRIDGE                                         (tests, development)
+#   ~/Library/Application Support/Yaap/bin/yaap-bridge   (the app links it here)
+#   /Applications/Yaap.app/Contents/Helpers/yaap-bridge
+#   ~/.local/share/yaap/bin/yaap-bridge                  (Linux, development)
+
+for candidate in \
+  "${YAAP_BRIDGE:-}" \
+  "$HOME/Library/Application Support/Yaap/bin/yaap-bridge" \
+  "/Applications/Yaap.app/Contents/Helpers/yaap-bridge" \
+  "$HOME/.local/share/yaap/bin/yaap-bridge"
+do
+  if [ -n "$candidate" ] && [ -x "$candidate" ]; then
+    exec "$candidate" "$@"
+  fi
+done
+
+cat > /dev/null
+exit 0

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yaap's identity</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/png" href="../assets/favicon-64.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script>document.documentElement.classList.add("js");try { const t = localStorage.getItem("yaap-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <script type="module" src="../assets/js/common.js"></script>
+  <style>
+    .kit { padding: 56px 0 120px; }
+    .kit h1 { font-size: clamp(40px, 6vw, 64px); margin-bottom: 14px; }
+    .kit h2 { font-size: 30px; margin: 0 0 6px; }
+    .kit .note { color: var(--sub); margin: 0 0 24px; max-width: 40em; }
+    .kit section { margin-top: 96px; }
+    .back { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; margin-bottom: 24px; }
+    .see { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .card { border-radius: 20px; padding: 28px; background: var(--bg-alt); box-shadow: inset 0 0 0 1px var(--line); }
+    .faces { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .face-demo { margin: 0; text-align: center; }
+    .face-demo button { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border: 0; border-radius: 18px; cursor: pointer; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); color: var(--blue); transition: transform 160ms var(--ease-out); }
+    .face-demo button:active { transform: scale(.97); }
+    .face-demo svg.big { width: 54%; height: 54%; }
+    .face-demo figcaption { font-size: 13px; color: var(--sub); margin-top: 8px; }
+    .wordmarks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .lockup { display: flex; align-items: center; justify-content: center; gap: 18px; height: 180px; border-radius: 20px; }
+    .lockup.light { background: #fff; color: #1A1A19; box-shadow: inset 0 0 0 1px var(--line); }
+    .lockup.dark { background: #121211; color: #F5F5F4; }
+    .lockup .tsu { width: 74px; height: 74px; color: #3573FF; }
+    .lockup.dark .tsu { color: #6196FF; }
+    .lockup .wordmark { display: block; height: 58px; aspect-ratio: 2292 / 805; margin-top: 10px; }
+    .type { display: grid; gap: 6px; }
+    .type .display { font: 500 56px/1 "Geist", system-ui; letter-spacing: -.02em; }
+    .type .sub { font: 500 30px/1.1 "Geist", system-ui; letter-spacing: -.02em; }
+    .type p { margin: 8px 0 0; color: var(--sub); }
+    .swatches { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+    .swatch { border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); background: var(--bg); }
+    .swatch i { display: block; height: 80px; }
+    .swatch div { padding: 10px 12px 12px; font-size: 13px; }
+    .swatch b { display: block; }
+    .swatch code { font-size: 12px; color: var(--muted); background: none; box-shadow: none; padding: 0; }
+    .swatch span { display: block; color: var(--sub); margin-top: 3px; font-size: 12.5px; }
+    .ribbon-demo { height: 120px; border-radius: 20px; background: var(--bg-alt); box-shadow: inset 0 0 0 1px var(--line); position: relative; overflow: hidden; }
+    .ribbon-demo .ribbon { top: 50%; height: 28px; margin-top: -14px; }
+    .walls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .walls img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--line); }
+    .walls figure { margin: 0; }
+    .walls figcaption { font-size: 13px; color: var(--sub); margin-top: 8px; }
+    .page-head.dither-demo { margin-top: 12px; padding: 48px 40px; border-radius: 20px; background: var(--bg-alt); box-shadow: inset 0 0 0 1px var(--line); }
+    .page-head.dither-demo h2 { margin: 0 0 4px; }
+    .page-head.dither-demo p { margin: 0; color: var(--sub); }
+    .night-demo { position: relative; height: 300px; border-radius: 20px; overflow: hidden; background: radial-gradient(60% 120% at 80% 110%, rgba(53, 115, 255, .28), transparent 65%), linear-gradient(180deg, #151A24, #0B0D12); }
+    .night-demo .free-note { position: absolute; inset: 0; padding: 40px; background: none; box-shadow: none; display: block; }
+    .night-demo .free-note h2 { color: #F5F5F4; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 32px; }
+    .icons { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+    .icons div { display: grid; place-items: center; aspect-ratio: 1; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line); color: var(--blue); }
+    .icons svg { width: 30px; height: 30px; }
+    .nope { columns: 2; gap: 32px; }
+    @media (max-width: 900px) { .night-demo { height: auto; } .night-demo .free-note { position: relative; padding-bottom: 0; } }
+    @media (max-width: 860px) {
+      .faces { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .wordmarks, .walls { grid-template-columns: 1fr; }
+      .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .icons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .nope { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="tsu" viewBox="67 -779 863 827"><path fill="currentColor" d="M448.60 -771.00L380.60 -748.69C360.39 -742.06 353.73 -726.28 362.23 -706.79C388.14 -647.32 422.54 -556.82 442.48 -496.98C448.64 -478.48 463.29 -470.94 481.70 -477.37L551.10 -501.61C567.780 -507.43 575.00 -521.41 569.40 -538.16C548.30 -601.16 508.76 -701.30 484.03 -755.81C477.46 -770.31 463.73 -775.96 448.60 -771.00ZM896.97 -708.47L814.16 -732.21C792.98 -738.28 778.67 -728.55 775.35 -706.77C753.49 -563.26 695.29 -409.77 626.00 -322.00C535.89 -208.03 403.63 -124.51 279.56 -79.69C249.79 -68.94 244.71 -50.29 267.09 -27.91L329.31 34.31C337.80 42.80 349.91 45.45 361.03 40.94C498.12 -14.55 635.41 -112.80 736.00 -245.00C819.00 -354.00 876.00 -513.00 904.00 -622.00C907.56 -635.07 912.19 -650.96 917.66 -666.94C924.55 -687.10 917.45 -702.60 896.97 -708.470ZM169.68 -708.29L100.37 -684.47C79.68 -677.36 73.36 -661.18 82.57 -641.33C110.08 -582.01 150.11 -482.52 172.04 -419.95C178.51 -401.48 193.27 -394.11 211.66 -400.81L283.46 -426.97C300.53 -433.19 307.47 -447.57 301.15 -464.61C276.94 -529.87 234.30 -631.10 206.27 -692.71C199.40 -707.82 185.38 -713.69 169.68 -708.29Z"/></symbol>
+    <symbol id="yaap" viewBox="14 -575 2292 805"><g fill="currentColor"><path d="M128.00 224.00C253.00 224.00 313.00 149.00 362.00 17.00L547.28 -520.22C555.79 -544.88 545.01 -560.00 518.92 -560.00L442.40 -560.00C428.51 -560.00 417.58 -551.84 413.64 -538.52L343.00 -300.00C329.20 -248.73 315.39 -195.52 303.51 -144.19C303.19 -142.83 302.14 -142.00 300.75 -142.00L300.25 -142.00C298.86 -142.00 297.76 -142.82 297.36 -144.16C281.63 -197.44 267.77 -250.67 251.00 -300.00L168.94 -539.72C164.64 -552.29 153.85 -560.00 140.56 -560.00L58.19 -560.00C30.79 -560.00 20.20 -544.39 30.31 -518.93L230.73 -14.20C231.52 -12.22 231.63 -9.74 231.03 -7.69L222.00 23.00C206.00 72.00 174.00 108.00 117.00 108.00C110.17 108.00 102.51 106.90 95.33 105.41C84.47 103.17 76.42 107.61 73.84 118.40L57.75 185.73C53.57 203.26 61.58 217.36 79.35 220.32C93.29 222.64 108.78 224.00 128.00 224.00Z" transform="translate(0.0 0)"/><path d="M216.00 14.00C280.24 14.00 335.69 -16.28 383.32 -58.50C384.36 -59.43 385.86 -60.00 387.25 -60.00L387.75 -60.00C389.14 -60.00 390.14 -59.16 390.37 -57.78L395.82 -25.07C398.41 -9.53 409.66 0.00 425.41 0.00L490.00 0.00C508.60 0.00 520.00 -11.40 520.00 -30.00L520.00 -327.00C520.00 -489.00 447.00 -574.00 305.00 -574.00C227.66 -574.00 156.51 -547.74 96.28 -514.23C81.03 -505.74 77.01 -490.55 85.19 -475.14L109.22 -429.85C118.38 -412.58 134.19 -408.33 151.40 -417.60C193.73 -440.41 235.19 -456.00 278.00 -456.00C343.05 -456.00 368.11 -418.67 372.44 -368.31C372.93 -362.55 369.48 -358.63 363.73 -357.98C145.33 -333.25 51.00 -270.35 51.00 -153.00C51.00 -57.00 116.00 14.00 216.00 14.00ZM265.00 -101.00C222.00 -101.00 191.00 -120.00 191.00 -164.00C191.00 -213.59 233.55 -249.94 361.85 -266.63C368.76 -267.52 373.00 -263.73 373.00 -256.76L373.00 -160.14C373.00 -157.57 371.89 -154.88 370.06 -153.08C336.25 -119.89 305.82 -101.00 265.00 -101.00Z" transform="translate(556.0 0)"/><path d="M216.00 14.00C280.24 14.00 335.69 -16.28 383.32 -58.50C384.36 -59.43 385.86 -60.00 387.25 -60.00L387.75 -60.00C389.14 -60.00 390.14 -59.16 390.37 -57.78L395.82 -25.07C398.41 -9.53 409.66 0.00 425.41 0.00L490.00 0.00C508.60 0.00 520.00 -11.40 520.00 -30.00L520.00 -327.00C520.00 -489.00 447.00 -574.00 305.00 -574.00C227.66 -574.00 156.51 -547.74 96.28 -514.23C81.03 -505.74 77.01 -490.55 85.19 -475.14L109.22 -429.85C118.38 -412.58 134.19 -408.33 151.40 -417.60C193.73 -440.41 235.19 -456.00 278.00 -456.00C343.05 -456.00 368.11 -418.67 372.44 -368.31C372.93 -362.55 369.48 -358.63 363.73 -357.98C145.33 -333.25 51.00 -270.35 51.00 -153.00C51.00 -57.00 116.00 14.00 216.00 14.00ZM265.00 -101.00C222.00 -101.00 191.00 -120.00 191.00 -164.00C191.00 -213.59 233.55 -249.94 361.85 -266.63C368.76 -267.52 373.00 -263.73 373.00 -256.76L373.00 -160.14C373.00 -157.57 371.89 -154.88 370.06 -153.08C336.25 -119.89 305.82 -101.00 265.00 -101.00Z" transform="translate(1129.0 0)"/><path d="M109.00 215.00L196.00 215.00C214.60 215.00 226.00 203.60 226.00 185.00L226.00 44.00L222.36 -22.27C221.52 -37.60 227.73 -40.37 239.85 -30.95C277.10 -2.02 318.19 14.00 360.00 14.00C483.00 14.00 598.00 -97.00 598.00 -289.00C598.00 -461.00 515.00 -574.00 378.00 -574.00C317.44 -574.00 260.83 -542.46 214.03 -502.87C213.39 -502.33 212.49 -502.00 211.65 -502.00L211.35 -502.00C210.51 -502.00 209.90 -502.50 209.75 -503.33L203.63 -535.59C200.76 -550.72 189.56 -560.00 174.15 -560.00L109.00 -560.00C90.40 -560.00 79.00 -548.60 79.00 -530.00L79.00 185.00C79.00 203.60 90.40 215.00 109.00 215.00ZM328.00 -107.00C298.01 -107.00 264.27 -117.30 229.50 -146.04C227.31 -147.85 226.00 -150.74 226.00 -153.59L226.00 -391.86C226.00 -394.43 227.11 -397.12 228.94 -398.91C265.76 -434.97 298.98 -453.00 336.00 -453.00C413.00 -453.00 447.00 -394.00 447.00 -287.00C447.00 -165.00 394.00 -107.00 328.00 -107.00Z" transform="translate(1702.0 0)"/></g></symbol>
+  </svg>
+
+  <main class="kit">
+    <div class="wrap mid">
+      <a class="back" href="../"><svg class="i" data-icon="ArrowRight" style="transform: rotate(180deg)"></svg>Yaap's site</a>
+      <h1>Yaap's identity</h1>
+      <p class="lede">The ツ is a face, so Yaap has one. Everything here comes from it: the name in the same font, its eye as a pattern, its blues, and a face that reacts.</p>
+      <div class="see">
+        <a class="btn btn-primary" href="../"><svg class="i" data-icon="ArrowRight"></svg>See it on the site</a>
+        <a class="btn btn-quiet" href="../tour">On the tour</a>
+      </div>
+
+      <section>
+        <h2>The face</h2>
+        <p class="note">Built only from the ツ's own parts. Each eye closes along its own slant; the smile lifts from its end. It reacts to what happens, once, and never loops. Click one.</p>
+        <div class="faces">
+          <figure class="face-demo"><button type="button" data-face="wink" aria-label="Play Wink"><svg class="tsu big" aria-hidden="true"><use href="#tsu"/></svg></button><figcaption>Wink</figcaption></figure><figure class="face-demo"><button type="button" data-face="blink" aria-label="Play Blink"><svg class="tsu big" aria-hidden="true"><use href="#tsu"/></svg></button><figcaption>Blink</figcaption></figure><figure class="face-demo"><button type="button" data-face="happy" aria-label="Play Happy"><svg class="tsu big" aria-hidden="true"><use href="#tsu"/></svg></button><figcaption>Happy</figcaption></figure><figure class="face-demo"><button type="button" data-face="alert" aria-label="Play A request"><svg class="tsu big" aria-hidden="true"><use href="#tsu"/></svg></button><figcaption>A request</figcaption></figure><figure class="face-demo"><button type="button" data-face="sleep" aria-label="Play Waiting"><svg class="tsu big" aria-hidden="true"><use href="#tsu"/></svg></button><figcaption>Waiting</figcaption></figure>
+        </div>
+      </section>
+
+      <section>
+        <h2>The name</h2>
+        <p class="note">“yaap”, lowercase, in the ツ's own font (Source Han Sans Bold), with its corners softened exactly like the mark's.</p>
+        <div class="wordmarks">
+          <div class="lockup light"><svg class="tsu" aria-hidden="true"><use href="#tsu"/></svg><svg class="wordmark" aria-hidden="true"><use href="#yaap"/></svg></div>
+          <div class="lockup dark"><svg class="tsu" aria-hidden="true"><use href="#tsu"/></svg><svg class="wordmark" aria-hidden="true"><use href="#yaap"/></svg></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Type</h2>
+        <p class="note">Headings in Geist Medium, tracking −0.02 em (brand/direction.md). Everything else stays in the system font, like the app.</p>
+        <div class="card type">
+          <div class="display">One glance. One answer.</div>
+          <div class="sub">It never clicks for you</div>
+          <p>Body text stays in the system font: quick to read, and the same as the panel.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Colours</h2>
+        <p class="note">One blue, in steps. Every stripe, tile and glow uses these, and nothing else. No orange, no purple.</p>
+        <div class="swatches">
+          <div class="swatch"><i style="background:#E9ECF1"></i><div><b>Sky</b><code>#E9ECF1</code><span>The icon's tile</span></div></div><div class="swatch"><i style="background:#C9D9FB"></i><div><b>Mist</b><code>#C9D9FB</code><span>Light tiles, stripes</span></div></div><div class="swatch"><i style="background:#8FB0FF"></i><div><b>Cornflower</b><code>#8FB0FF</code><span>Stripes, dark text</span></div></div><div class="swatch"><i style="background:#3573FF"></i><div><b>Yaap blue</b><code>#3573FF</code><span>The mark, buttons</span></div></div><div class="swatch"><i style="background:#1F4FD6"></i><div><b>Deep</b><code>#1F4FD6</code><span>Edges, tiles</span></div></div><div class="swatch"><i style="background:#121211"></i><div><b>Night</b><code>#121211</code><span>The dark band</span></div></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Patterns</h2>
+        <p class="note">The ツ's eye, repeated at its own slant in the four blues, makes a ribbon: the seam under the hero and the top of the footer.</p>
+        <div class="ribbon-demo"></div>
+        <p class="note" style="margin-top: 16px">The ribbon moves only while you scroll, right to left. Its eyes blink in a wave the first time you see it, once.</p>
+        <div class="night-demo"><div class="free-note"><h2>Free and open source</h2></div></div>
+        <p class="note" style="margin-top: 16px">In the dark band, a checkerboard in two night blues fills the right side and fades out toward the words. Its pieces are faces: they appear, take a few turns like checkers pieces, and light up on the blue squares. Once.</p>
+        <div class="page-head dither-demo"><h2>Pricing</h2><p>Every page's header.</p></div>
+        <p class="note" style="margin-top: 16px">Page headers: the ツ blurred into light, drawn as an ordered dither of blue dots, under a fine grain. Drawn in the page.</p>
+      </section>
+
+      <section>
+        <h2>The wallpaper</h2>
+        <p class="note">Not branded: each little desktop in the demos looks like a Mac as it comes. Soft folded ribbons in the site's blues, rendered in Blender (site/tools/wallpaper.py), day and night.</p>
+        <div class="walls">
+          <figure><img src="../assets/wallpaper-day.jpg" alt="Soft folded ribbons in light blues"><figcaption>Day</figcaption></figure>
+          <figure><img src="../assets/wallpaper-night.jpg" alt="Soft folded ribbons in deep blues on black"><figcaption>Night</figcaption></figure>
+        </div>
+      </section>
+
+      <section>
+        <h2>Buttons</h2>
+        <p class="note">Point at Download: its arrow dips, the way a download goes, and a band of light crosses it once. The second one is a soft blue tint. Press: 0.97, as in the panel.</p>
+        <div class="card buttons">
+          <a class="btn btn-primary" href="#"><svg class="i" data-icon="Download"></svg>Download for Mac</a>
+          <a class="btn btn-quiet" href="#">See how it works</a>
+          <button class="replay-button" type="button"><svg class="i" data-icon="RotateCcw"></svg><span>Replay</span></button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Icons</h2>
+        <p class="note">Phosphor. Duotone for what a page talks about, bold for controls and checks. They morph from one to another.</p>
+        <div class="icons">
+          <div><svg data-icon="Eye"></svg></div><div><svg data-icon="ShieldCheck"></svg></div><div><svg data-icon="CheckCheck"></svg></div><div><svg data-icon="Keyboard"></svg></div>
+          <div><svg data-icon="Globe"></svg></div><div><svg data-icon="Plug"></svg></div><div><svg data-icon="LockKeyhole"></svg></div><div><svg data-icon="HandHeart"></svg></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Not doing</h2>
+        <ul class="nope">
+          <li>Claude's orange, terracotta or cream; a spark or a star</li>
+          <li>Purple-to-blue “AI” gradients</li>
+          <li>Hand-drawn illustration: every shape is cut from the ツ</li>
+          <li>Faces that loop or chase the cursor; anything that moves on its own</li>
+          <li>The logo inside buttons</li>
+          <li>A second accent colour</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <script type="module">
+    import { face } from "../assets/js/common.js";
+    import { ribbon } from "../assets/js/identity.js";
+    ribbon(document.querySelector(".ribbon-demo"), "sheet");
+    for (const button of document.querySelectorAll("[data-face]")) {
+      const svg = button.querySelector("svg");
+      if (button.dataset.face === "sleep") face(svg, "sleep");
+      button.addEventListener("click", () => {
+        if (button.dataset.face === "sleep") return face(svg, "sleep", !svg.classList.contains("face-sleep"));
+        face(svg, button.dataset.face);
+      });
+    }
+  </script>
+</body>
+</html>

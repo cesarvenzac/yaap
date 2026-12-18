@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install · Yaap</title>
+  <meta name="description" content="Install Yaap in two minutes: the app, then the Claude Code plugin.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Install · Yaap">
+  <meta property="og:description" content="Install Yaap in two minutes: the app, then the Claude Code plugin.">
+  <meta property="og:image" content="https://getyaap.com/assets/og.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");try { const t = localStorage.getItem("yaap-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <script type="module" src="assets/js/common.js"></script>
+  <script async src="https://yaap.deisk.app/count.js"></script>
+</head>
+<body>
+  <!-- chrome -->
+  <!-- The ツ, used inline. Source Han Sans Bold, softened: see brand/README.md. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="tsu" viewBox="67 -779 863 827"><path fill="currentColor" d="M448.60 -771.00L380.60 -748.69C360.39 -742.06 353.73 -726.28 362.23 -706.79C388.14 -647.32 422.54 -556.82 442.48 -496.98C448.64 -478.48 463.29 -470.94 481.70 -477.37L551.10 -501.61C567.780 -507.43 575.00 -521.41 569.40 -538.16C548.30 -601.16 508.76 -701.30 484.03 -755.81C477.46 -770.31 463.73 -775.96 448.60 -771.00ZM896.97 -708.47L814.16 -732.21C792.98 -738.28 778.67 -728.55 775.35 -706.77C753.49 -563.26 695.29 -409.77 626.00 -322.00C535.89 -208.03 403.63 -124.51 279.56 -79.69C249.79 -68.94 244.71 -50.29 267.09 -27.91L329.31 34.31C337.80 42.80 349.91 45.45 361.03 40.94C498.12 -14.55 635.41 -112.80 736.00 -245.00C819.00 -354.00 876.00 -513.00 904.00 -622.00C907.56 -635.07 912.19 -650.96 917.66 -666.94C924.55 -687.10 917.45 -702.60 896.97 -708.470ZM169.68 -708.29L100.37 -684.47C79.68 -677.36 73.36 -661.18 82.57 -641.33C110.08 -582.01 150.11 -482.52 172.04 -419.95C178.51 -401.48 193.27 -394.11 211.66 -400.81L283.46 -426.97C300.53 -433.19 307.47 -447.57 301.15 -464.61C276.94 -529.87 234.30 -631.10 206.27 -692.71C199.40 -707.82 185.38 -713.69 169.68 -708.29Z"/></symbol>
+    <symbol id="yaap" viewBox="14 -575 2292 805"><g fill="currentColor"><path d="M128.00 224.00C253.00 224.00 313.00 149.00 362.00 17.00L547.28 -520.22C555.79 -544.88 545.01 -560.00 518.92 -560.00L442.40 -560.00C428.51 -560.00 417.58 -551.84 413.64 -538.52L343.00 -300.00C329.20 -248.73 315.39 -195.52 303.51 -144.19C303.19 -142.83 302.14 -142.00 300.75 -142.00L300.25 -142.00C298.86 -142.00 297.76 -142.82 297.36 -144.16C281.63 -197.44 267.77 -250.67 251.00 -300.00L168.94 -539.72C164.64 -552.29 153.85 -560.00 140.56 -560.00L58.19 -560.00C30.79 -560.00 20.20 -544.39 30.31 -518.93L230.73 -14.20C231.52 -12.22 231.63 -9.74 231.03 -7.69L222.00 23.00C206.00 72.00 174.00 108.00 117.00 108.00C110.17 108.00 102.51 106.90 95.33 105.41C84.47 103.17 76.42 107.61 73.84 118.40L57.75 185.73C53.57 203.26 61.58 217.36 79.35 220.32C93.29 222.64 108.78 224.00 128.00 224.00Z" transform="translate(0.0 0)"/><path d="M216.00 14.00C280.24 14.00 335.69 -16.28 383.32 -58.50C384.36 -59.43 385.86 -60.00 387.25 -60.00L387.75 -60.00C389.14 -60.00 390.14 -59.16 390.37 -57.78L395.82 -25.07C398.41 -9.53 409.66 0.00 425.41 0.00L490.00 0.00C508.60 0.00 520.00 -11.40 520.00 -30.00L520.00 -327.00C520.00 -489.00 447.00 -574.00 305.00 -574.00C227.66 -574.00 156.51 -547.74 96.28 -514.23C81.03 -505.74 77.01 -490.55 85.19 -475.14L109.22 -429.85C118.38 -412.58 134.19 -408.33 151.40 -417.60C193.73 -440.41 235.19 -456.00 278.00 -456.00C343.05 -456.00 368.11 -418.67 372.44 -368.31C372.93 -362.55 369.48 -358.63 363.73 -357.98C145.33 -333.25 51.00 -270.35 51.00 -153.00C51.00 -57.00 116.00 14.00 216.00 14.00ZM265.00 -101.00C222.00 -101.00 191.00 -120.00 191.00 -164.00C191.00 -213.59 233.55 -249.94 361.85 -266.63C368.76 -267.52 373.00 -263.73 373.00 -256.76L373.00 -160.14C373.00 -157.57 371.89 -154.88 370.06 -153.08C336.25 -119.89 305.82 -101.00 265.00 -101.00Z" transform="translate(556.0 0)"/><path d="M216.00 14.00C280.24 14.00 335.69 -16.28 383.32 -58.50C384.36 -59.43 385.86 -60.00 387.25 -60.00L387.75 -60.00C389.14 -60.00 390.14 -59.16 390.37 -57.78L395.82 -25.07C398.41 -9.53 409.66 0.00 425.41 0.00L490.00 0.00C508.60 0.00 520.00 -11.40 520.00 -30.00L520.00 -327.00C520.00 -489.00 447.00 -574.00 305.00 -574.00C227.66 -574.00 156.51 -547.74 96.28 -514.23C81.03 -505.74 77.01 -490.55 85.19 -475.14L109.22 -429.85C118.38 -412.58 134.19 -408.33 151.40 -417.60C193.73 -440.41 235.19 -456.00 278.00 -456.00C343.05 -456.00 368.11 -418.67 372.44 -368.31C372.93 -362.55 369.48 -358.63 363.73 -357.98C145.33 -333.25 51.00 -270.35 51.00 -153.00C51.00 -57.00 116.00 14.00 216.00 14.00ZM265.00 -101.00C222.00 -101.00 191.00 -120.00 191.00 -164.00C191.00 -213.59 233.55 -249.94 361.85 -266.63C368.76 -267.52 373.00 -263.73 373.00 -256.76L373.00 -160.14C373.00 -157.57 371.89 -154.88 370.06 -153.08C336.25 -119.89 305.82 -101.00 265.00 -101.00Z" transform="translate(1129.0 0)"/><path d="M109.00 215.00L196.00 215.00C214.60 215.00 226.00 203.60 226.00 185.00L226.00 44.00L222.36 -22.27C221.52 -37.60 227.73 -40.37 239.85 -30.95C277.10 -2.02 318.19 14.00 360.00 14.00C483.00 14.00 598.00 -97.00 598.00 -289.00C598.00 -461.00 515.00 -574.00 378.00 -574.00C317.44 -574.00 260.83 -542.46 214.03 -502.87C213.39 -502.33 212.49 -502.00 211.65 -502.00L211.35 -502.00C210.51 -502.00 209.90 -502.50 209.75 -503.33L203.63 -535.59C200.76 -550.72 189.56 -560.00 174.15 -560.00L109.00 -560.00C90.40 -560.00 79.00 -548.60 79.00 -530.00L79.00 185.00C79.00 203.60 90.40 215.00 109.00 215.00ZM328.00 -107.00C298.01 -107.00 264.27 -117.30 229.50 -146.04C227.31 -147.85 226.00 -150.74 226.00 -153.59L226.00 -391.86C226.00 -394.43 227.11 -397.12 228.94 -398.91C265.76 -434.97 298.98 -453.00 336.00 -453.00C413.00 -453.00 447.00 -394.00 447.00 -287.00C447.00 -165.00 394.00 -107.00 328.00 -107.00Z" transform="translate(1702.0 0)"/></g></symbol>
+  </svg>
+  <a class="visually-hidden" href="#main">Skip to the content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./" aria-label="Yaap, home"><svg class="tsu" aria-hidden="true"><use href="#tsu"/></svg><span>Yaap</span><svg class="wordmark" aria-hidden="true"><use href="#yaap"/></svg></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="tour">Tour</a>
+        <a href="pricing">Pricing</a>
+        <a href="install" aria-current="page">Install</a>
+        <a href="privacy">Privacy</a>
+      </nav>
+      <button class="theme-button" type="button" aria-label="Dark mode" aria-pressed="false"><svg></svg></button>
+      <a class="btn btn-small" data-download href="install">Download</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg></svg></button>
+    </div>
+    <nav class="menu-sheet" id="menu" aria-label="Main" hidden>
+      <a href="tour">Tour</a>
+      <a href="pricing">Pricing</a>
+      <a href="install" aria-current="page">Install</a>
+      <a href="privacy">Privacy</a>
+      <a href="changelog">Changelog</a>
+    </nav>
+  </header>
+  <!-- /chrome -->
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap mid">
+        <h1>Install</h1>
+        <p class="lede">Two minutes. You need macOS 14 or later and Claude Code.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 16px">
+      <div class="wrap mid">
+        <ol class="steps" data-reveal-group>
+          <li>
+            <span class="n">1</span>
+            <div>
+              <h3>Download Yaap</h3>
+              <p>Drag it to Applications and open it. The ツ shows up in your menu bar.</p>
+              <a class="btn btn-primary" data-download href="install"><svg class="i" data-icon="Download"></svg>Download for Mac</a>
+              <p class="fine">0.9, the public beta. It updates itself, if you allow it.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">2</span>
+            <div>
+              <h3>Add the plugin</h3>
+              <p>Click <b>Run them for me</b> in Yaap's window. Or run these once in a terminal:</p>
+              <div class="code"><code>claude plugin marketplace add cesarvenzac/yaap</code><button class="copy" type="button" data-copy="claude plugin marketplace add cesarvenzac/yaap" aria-label="Copy the command"><svg class="i"></svg><span class="swap"><span class="a">Copy</span><span class="b" aria-hidden="true">Copied</span></span></button></div>
+              <div class="code"><code>claude plugin install yaap@yaap --scope user</code><button class="copy" type="button" data-copy="claude plugin install yaap@yaap --scope user" aria-label="Copy the command"><svg class="i"></svg><span class="swap"><span class="a">Copy</span><span class="b" aria-hidden="true">Copied</span></span></button></div>
+            </div>
+          </li>
+          <li>
+            <span class="n">3</span>
+            <div>
+              <h3>Check it works</h3>
+              <p>Click <b>Send a test request</b> in Yaap's window. A card shows up.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap narrow">
+        <div class="section-head" data-reveal><h2>Something's wrong?</h2></div>
+        <div data-reveal>
+        <details class="faq">
+          <summary>No card shows up.<svg class="i"></svg></summary>
+          <div class="faq-a"><div><p>Check that the ツ is in your menu bar, then start a new Claude Code session. Sessions that were already open don't have the plugin.</p></div></div>
+        </details>
+        <details class="faq">
+          <summary>Yaap asks me to move it to Applications.<svg class="i"></svg></summary>
+          <div class="faq-a"><div><p>Drag Yaap from the disk image to Applications, then open it from there.</p></div></div>
+        </details>
+        <details class="faq">
+          <summary>The panel doesn't show in my terminal.<svg class="i"></svg></summary>
+          <div class="faq-a"><div><p>That's on purpose: Claude asks there already. Switch apps and it shows up. To always show it, turn on <b>Show Even in the App That Asked</b> in Yaap's menu.</p></div></div>
+        </details>
+        <details class="faq">
+          <summary>Does it work in VS Code?<svg class="i"></svg></summary>
+          <div class="faq-a"><div><p>Yes, and in Cursor, through the Claude Code extension. Answer in Yaap or in the editor: the first answer wins.</p></div></div>
+        </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap mid prose">
+        <h2 data-reveal>Uninstall</h2>
+        <div data-reveal>
+          <p>Remove the plugin, then drag Yaap to the Trash.</p>
+          <div class="code"><code>claude plugin uninstall yaap@yaap</code><button class="copy" type="button" data-copy="claude plugin uninstall yaap@yaap" aria-label="Copy the command"><svg class="i"></svg><span class="swap"><span class="a">Copy</span><span class="b" aria-hidden="true">Copied</span></span></button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- chrome -->
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./"><svg class="tsu" aria-hidden="true"><use href="#tsu"/></svg><span>Yaap</span><svg class="wordmark" aria-hidden="true"><use href="#yaap"/></svg></a>
+        <p>Answer Claude Code from any app.</p>
+        <p class="maker">Designed and built by <a href="https://cesarvenzac.com">César Venzac</a></p>
+      </div>
+      <nav aria-label="Yaap">
+        <h2>Yaap</h2>
+        <a href="tour">Tour</a>
+        <a href="pricing">Pricing</a>
+        <a href="install">Install</a>
+        <a href="changelog">Changelog</a>
+      </nav>
+      <nav aria-label="Trust">
+        <h2>Trust</h2>
+        <a href="privacy">Privacy &amp; security</a>
+        <a data-security href="privacy#report">Report a vulnerability</a>
+        <a data-github href="install">Source code</a>
+      </nav>
+      <p class="disclaimer">Yaap is an independent project, not made or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC.</p>
+    </div>
+  </footer>
+  <!-- /chrome -->
+</body>
+</html>

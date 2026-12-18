@@ -1,0 +1,13 @@
+{
+  "start": [0.6, 0.94],
+  "moves": [
+    { "to": "#panel [data-act=allow]", "do": "click", "hover": 0.25, "wait": 0.9 },
+    { "to": "#panel [data-act=allow]", "do": "click", "hover": 0.25, "wait": 0.9 },
+    { "to": "#panel .q-opt[data-q='0'][data-opt='0']", "do": "click", "hover": 0.2, "wait": 0.8 },
+    { "to": "#panel .q-opt[data-q='1'][data-opt='0']", "do": "click", "hover": 0.15, "wait": 0.3 },
+    { "to": "#panel .q-opt[data-q='1'][data-opt='1']", "do": "click", "hover": 0.15, "wait": 0.4 },
+    { "to": "#panel [data-act=primary]", "do": "click", "hover": 0.2, "wait": 0.7 },
+    { "to": "#panel .q-opt[data-q='2'][data-opt='2']", "do": "click", "hover": 0.2, "wait": 0.6 },
+    { "to": "#panel [data-act=primary]", "do": "click", "hover": 0.2, "wait": 1.8 }
+  ]
+}
