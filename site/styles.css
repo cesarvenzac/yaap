@@ -516,8 +516,9 @@ h3 { font-family: var(--display); font-size: 20px; line-height: 1.25; letter-spa
 .segs i.done { background: var(--accent); }
 .segs i.now { background: var(--accent-half); }
 
-/* the exact thing: follows light and dark, wraps, never scrolls sideways */
-.term {
+/* the exact thing: follows light and dark, wraps, never scrolls sideways.
+   Not the terminal's app icon, which is .app-icon.term (>_ on one line). */
+.term:not(.app-icon) {
   background: var(--p-code); color: var(--p-code-ink); border-radius: 8px; box-shadow: inset 0 0 0 .5px var(--p-edge);
   font: 12.5px/1.55 var(--mono); padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere;
 }
